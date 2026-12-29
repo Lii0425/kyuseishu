@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAYER 03 : 世界の終わりは晴天でした — www.救世主</title>
+  <meta name="description" content="最深部。過曝の空と世界観反転の記録。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="layer3">
+  <main class="splash-wrap" style="max-width: 600px;">
+    <div class="xsmall mono dim" style="margin-bottom: 24px;">
+      LAYER 03 // SKY_OVEREXPOSURE // 1999/07/20 14:32:00
+    </div>
+
+    <div class="align-c" style="margin-bottom: 28px;">
+      <img src="img/sky.jpg" alt="過曝の晴天" width="384" height="288" style="border: 1px solid var(--border); max-width: 100%; height: auto;" data-world-trigger>
+    </div>
+
+    <h1 class="mincho bright align-c" style="font-size: 16px; font-weight: normal; letter-spacing: 0.24em;" data-world-trigger data-alt="空は白く、何も残らなかった">
+      世界の終わりは晴天でした
+    </h1>
+
+    <div class="spacer-sm"></div>
+
+    <div class="mincho" style="line-height: 2.3; text-align: center;">
+      <p>無数の明日、ただ一つの昨日。</p>
+      <p>肉体はここに置いていきます。</p>
+      <p>精神はこのURLのなかに永久保存されます。</p>
+      <p class="red" data-repeat="すべては正常です。">すべては正常です。</p>
+    </div>
+
+    <div class="spacer-md"></div>
+
+    <div class="align-c" style="border: 1px dotted var(--border); padding: 14px;">
+      <p class="small dim" style="margin: 0 0 12px 0;">
+        観測位相の切り替え（または各ページのタイトル／「神様、応答なし」を5回連続クリック）
+      </p>
+      <button type="button" id="toggle-world-direct" class="retro-btn">
+        ［ 白昼・過曝世界（裏世界観）へ切り替える ］
+      </button>
+    </div>
+
+    <div class="spacer-md"></div>
+
+    <div class="align-c small">
+      <a href="index.html">入口（index.html）へ戻る</a>　｜　<a href="top.html">案内（top.html）へ戻る</a>
+    </div>
+  </main>
+
+  <script src="js/anomaly.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById("toggle-world-direct");
+      if (!btn) return;
+      function syncLabel() {
+        btn.textContent = document.body.classList.contains("alt-world")
+          ? "［ 1999年の夜（元の黒世界）へ戻す ］"
+          : "［ 白昼・過曝世界（裏世界観）へ切り替える ］";
+      }
+      syncLabel();
+      btn.addEventListener("click", function () {
+        var next = document.body.classList.contains("alt-world") ? "night" : "day";
+        window.location.href = "layer3.html?world=" + next;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ⅴ. 音楽室 — www.救世主</title>
+  <meta name="description" content="深夜に聴く音楽、MIDI再生装置、影響を受けた音源リスト。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="music">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger data-alt="www.救世主 // 無音の音楽室">www.救世主</h1>
+        <span class="xsmall pixel dim">Ⅴ. 音楽室</span>
+      </div>
+      <p class="site-sub">無数の明日、ただ一つの昨日</p>
+    </header>
+
+    <table class="layout-table">
+      <tbody>
+        <tr>
+          <td class="nav-col">
+            <h2 class="nav-heading">
+              <img src="img/icon_eye.gif" alt="" width="18" height="11" style="vertical-align: middle; margin-right: 4px;" data-world-trigger>
+              目次 / MENU
+            </h2>
+            <nav aria-label="サイトメニュー">
+              <ul class="nav-list">
+                <li><a href="top.html">０. 案内（TOP）</a></li>
+                <li><a href="about.html">Ⅰ. 私について</a></li>
+                <li><a href="diary.html">Ⅱ. 観測記録</a></li>
+                <li><a href="gallery.html">Ⅲ. 写真館</a></li>
+                <li><a href="essay.html">Ⅳ. 思考実験</a></li>
+                <li class="active-nav"><a href="music.html">Ⅴ. 音楽室</a></li>
+                <li><a href="bbs.html">Ⅵ. 掲示板</a></li>
+                <li><a href="links.html">Ⅶ. リンク集</a></li>
+                <li class="ghost-nav"><a href="nowhere.html">Ⅷ. 存在しないページ</a></li>
+              </ul>
+            </nav>
+            <div class="nav-meta-box">
+              <div>音源：Web Audio MIDI再現</div>
+              <div class="xsmall dim">※ 自動再生はしません</div>
+            </div>
+          </td>
+
+          <td class="main-col">
+            <h2 class="page-title">Ⅴ. 音楽室</h2>
+
+            <p class="mincho small dim" style="margin-bottom: 18px;">
+              部屋を暗くして、ブラウン管の光だけで聴いていた音と記録。深夜0時〜4時に再生すると、わずかに回転速度（音程）が落ちます。
+            </p>
+
+            <div style="border: 1px solid var(--border); background-color: var(--bg-panel); padding: 12px; margin-bottom: 24px;">
+              <div class="pixel small dim" style="margin-bottom: 8px;">
+                簡易MIDI再生装置 (SOUND_99.MID) — 状態：<span id="midi-status" class="red-bright">停止中</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <button type="button" class="retro-btn" data-track="1">▶ 01. 屋上の送電線</button>
+                <button type="button" class="retro-btn" data-track="2">▶ 02. 無人教室の午後三時</button>
+                <button type="button" class="retro-btn" data-track="3">▶ 03. 1999年7月20日 晴天</button>
+                <button type="button" class="retro-btn" id="midi-stop">■ 停止</button>
+              </div>
+            </div>
+
+            <h3 class="section-heading">好きな音楽・影響を受けた記録</h3>
+            <table class="retro-table">
+              <tbody>
+                <tr>
+                  <th>Bôa — Duvet (1998)</th>
+                  <td>
+                    夜中にテレビから流れていた声。理解できなくても、ただそこに誰かがいると思える曲。<br>
+                    <a href="https://en.wikipedia.org/wiki/Duvet_(song)" target="_blank" rel="noopener noreferrer">[ 外部記録を参照 ]</a>
+                  </td>
+                </tr>
+                <tr>
+                  <th>仲井戸麗市 — 遠い叫び</th>
+                  <td>
+                    電線の鳴る音とノイズのあいだに残る残響。眠れない午前二時の定番。<br>
+                    <a href="https://ja.wikipedia.org/wiki/Serial_experiments_lain" target="_blank" rel="noopener noreferrer">[ 外部記録を参照 ]</a>
+                  </td>
+                </tr>
+                <tr>
+                  <th>松本文紀 — 夜の向日葵</th>
+                  <td>
+                    夏が終わる直前の、白すぎる空とピアノ。幸福論が未完成のまま響いている。<br>
+                    <a href="https://ja.wikipedia.org/wiki/%E7%B4%A0%E6%99%B4%E3%82%89%E3%81%97%E3%81%8D%E6%97%A5%E3%80%85_%E3%80%9C%E4%B8%8D%E9%80%A3%E7%B6%9A%E5%AD%98%E5%9C%A8%E3%80%9C" target="_blank" rel="noopener noreferrer">[ 外部記録を参照 ]</a>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Aphex Twin — Rhubarb (#3)</th>
+                  <td>
+                    誰もいない教室に午後三時の光だけが溜まっているとき、頭の中で再生される無音の和音。<br>
+                    <a href="https://en.wikipedia.org/wiki/Selected_Ambient_Works_Volume_II" target="_blank" rel="noopener noreferrer">[ 外部記録を参照 ]</a>
+                  </td>
+                </tr>
+                <tr>
+                  <th>60Hz 変圧器環境音（自家録音）</th>
+                  <td>
+                    1999年7月18日、自宅前の電柱の下でカセットテープに録音。27分目に一度だけチャイムが入る。<br>
+                    <span class="red small" data-glitch>[ ファイル破損：hum_990718.wav は存在しません ]</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="spacer-sm"></div>
+            <p class="small dim align-r">
+              <a href="404.html">旧MIDI倉庫（閉鎖）</a>
+            </p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="site-footer">
+      <div>www.救世主 — Ⅴ. 音楽室</div>
+      <div id="visit-memory-note"></div>
+    </footer>
+  </div>
+  <script src="js/anomaly.js"></script>
+  <script src="js/audio.js"></script>
+</body>
+</html>
