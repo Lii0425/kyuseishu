@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>観測照合端末 (auth.cgi) — www.救世主</title>
+  <meta name="description" content="5ルートの封印コード入力、進捗・エンディング記録確認、安全演出設定端末。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="sys_console" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>AUTH.CGI // 観測照合端末</h1>
+        <span class="xsmall pixel dim">SESSION: <span data-session-tag>OBS----</span></span>
+      </div>
+      <p class="site-sub">
+        <a href="../top.html">← サイト案内</a>　｜　
+        <a href="index_of.html">/sys/ 目録</a>　｜　
+        <a href="../end/gate.html" class="red-bright">終端分岐（屋上） →</a>
+      </p>
+    </header>
+
+    <h2 class="page-title">観測コード照合・封印状態確認</h2>
+
+    <div class="cgi-terminal">
+      <div class="applet-title">コード入力（各ルートで発見した暗号解読語・封印コードを入力）</div>
+      <form id="console-form" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <input type="text" id="console-input" class="bbs-input" style="max-width: 300px;" placeholder="例: 0716-1432 / WHITE_SKY_1999 など" autocomplete="off">
+        <button type="submit" class="retro-btn">照合実行</button>
+      </form>
+      <div id="console-out" class="small" style="margin-top: 10px; line-height: 1.8;"></div>
+    </div>
+
+    <h3 class="section-heading">5路線 封印解除状況（真エンディングには全5封印が必要）</h3>
+    <table class="seal-table">
+      <thead>
+        <tr><th>路線</th><th>調査テーマ</th><th>入口</th><th>状態</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">ROUTE A</td>
+          <td>屋上の晴天（EXIF / RGB色分離 / LSB画素 / 暦）</td>
+          <td><a href="../archive/index.html">archive/</a> ・ <a href="../club/darkroom.html">暗室</a></td>
+          <td id="seal-A" class="seal-locked">[ 未解除 ]</td>
+        </tr>
+        <tr>
+          <td class="mono">ROUTE B</td>
+          <td>第三放送室 / 60Hz（スペクトル / 逆再生 / L−R分離）</td>
+          <td><a href="../club/broadcast.html">club/</a> ・ <a href="../club/spectrum.html">波形室</a></td>
+          <td id="seal-B" class="seal-locked">[ 未解除 ]</td>
+        </tr>
+        <tr>
+          <td class="mono">ROUTE C</td>
+          <td>肉体仮所有・臨床記録（Caesar / Vigenère / XOR）</td>
+          <td><a href="../clinic/infirmary.html">clinic/</a></td>
+          <td id="seal-C" class="seal-locked">[ 未解除 ]</td>
+        </tr>
+        <tr>
+          <td class="mono">ROUTE D</td>
+          <td>旧掲示板・相互リンク網（キャッシュ / 404 / 削除ログ）</td>
+          <td><a href="../links.html">links</a> ・ <a href="../mail/bbs_old.html">旧BBS</a></td>
+          <td id="seal-D" class="seal-locked">[ 未解除 ]</td>
+        </tr>
+        <tr>
+          <td class="mono">ROUTE E</td>
+          <td>白昼・過曝領域と観測者の正体（世界観差分・矛盾監査）</td>
+          <td><a href="observer.html">sys/observer.html</a></td>
+          <td id="seal-E" class="seal-locked">[ 未解除 ]</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="section-heading">到達済エンディング記録</h3>
+    <div id="ending-record" class="applet-pre">読み込み中...</div>
+
+    <h3 class="section-heading">演出・データ管理</h3>
+    <div class="btn-row">
+      <a href="../end/gate.html" class="retro-btn" style="text-decoration:none;">終端分岐（end/gate.html）へ進む</a>
+      <button type="button" id="btn-toggle-safe" class="retro-btn">急変・点滅演出の切替</button>
+      <button type="button" id="btn-reset-arg" class="retro-btn">ローカル進行を初期化</button>
+    </div>
+
+    <footer class="site-footer">
+      <div>www.救世主 — sys/console.html</div>
+    </footer>
+  </div>
+
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script>
+    (function () {
+      function refreshBoard() {
+        if (!window.KYUSEI) return;
+        var st = window.KYUSEI.getState();
+        ["A", "B", "C", "D", "E"].forEach(function (k) {
+          var td = document.getElementById("seal-" + k);
+          if (!td) return;
+          if (st.seals[k]) {
+            td.textContent = "[ 解除済 ]";
+            td.className = "seal-ok";
+          } else {
+            td.textContent = "[ 未解除 ]";
+            td.className = "seal-locked";
+          }
+        });
+
+        var endNames = {
+          END_A: "END A「晴天の継承」",
+          END_B: "END B「臨床記録・終了」",
+          END_C: "END C「永久保存（#000000）」",
+          END_D: "END D「削除済の明日」",
+          END_TRUE: "TRUE END「観測者、あるいは最初の昨日」"
+        };
+        var lines = [];
+        Object.keys(endNames).forEach(function (id) {
+          var got = st.endings.indexOf(id) !== -1;
+          lines.push((got ? "■ 到達済 : " : "□ 未到達 : ") + endNames[id]);
+        });
+        document.getElementById("ending-record").textContent = lines.join("\n");
+
+        var sb = document.getElementById("btn-toggle-safe");
+        if (sb) {
+          sb.textContent = st.safeMode
+            ? "急変・点滅演出：現在 OFF（軽減中）"
+            : "急変・点滅演出：現在 ON（クリックでOFF）";
+        }
+      }
+
+      refreshBoard();
+
+      var form = document.getElementById("console-form");
+      var inp = document.getElementById("console-input");
+      var out = document.getElementById("console-out");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!window.KYUSEI) return;
+        var r = window.KYUSEI.verifyCode(inp.value);
+        if (r.ok) {
+          out.innerHTML =
+            '<span class="red-bright">' + r.msg + "</span>" +
+            (r.link ? '<br>→ <a href="../' + r.link + '">' + r.linkLabel + "</a>" : "");
+          inp.value = "";
+          refreshBoard();
+        } else {
+          out.innerHTML = '<span class="dim">' + r.msg + "</span>";
+        }
+      });
+
+      document.getElementById("btn-toggle-safe").addEventListener("click", function () {
+        if (!window.KYUSEI) return;
+        window.KYUSEI.setSafeMode(!window.KYUSEI.isSafeMode());
+        refreshBoard();
+      });
+
+      document.getElementById("btn-reset-arg").addEventListener("click", function () {
+        if (confirm("ローカルの進行状況・封印・エンディング記録をすべて初期化しますか？")) {
+          window.KYUSEI.resetProgress();
+          location.reload();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

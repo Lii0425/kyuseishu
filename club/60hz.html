@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>60Hz 校内放送周波数記録 — 第三放送室</title>
+  <meta name="description" content="60Hz変圧器音と1999年7月16日14時32分の屋上送信実験記録。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="club_60hz" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>club / 60hz.html</h1>
+        <span class="xsmall pixel dim">ROUTE B // 60Hz 実験記録</span>
+      </div>
+      <p class="site-sub"><a href="broadcast.html">← 第三放送室へ</a>　｜　<a href="spectrum.html">波形観測器へ</a></p>
+    </header>
+
+    <h2 class="page-title">60Hz変圧器・校内放送共鳴実験ノート</h2>
+
+    <div class="essay-block">
+      <p>
+        1999年7月16日午後2時15分、第三放送室（CH3）のミキサーから屋上スピーカーへ60Hz基準波と432Hz正弦波を送出するテストを開始した。
+      </p>
+      <p>
+        佐伯栞は「屋上での聞こえ方と空の写真を撮ってくる」と言ってカセットデッキの録音ボタンを押したまま部屋を出た。14時32分、メーターが振り切れ、録音テープの左チャンネル（07）と右チャンネル（16）の位相が反転した瞬間、スピーカーが途絶えた。
+      </p>
+      <p class="dim small" data-alt="あれは共鳴実験ではなかった。ただ、誰かが屋上で呼んでいる声がノイズに聞こえただけだ。">
+        顧問教師は「配線の漏電によるノイズ」と処理し、テープは破棄を命じられた。だが原本3本はこのサーバーの <code>/audio/</code> に保存してある。
+      </p>
+    </div>
+
+    <div class="cgi-terminal">
+      <div class="applet-title">ルートB 封印照合（3本のテープ結果を結合）</div>
+      <p class="small mincho">
+        ① <code>signal_60hz.wav</code> スペクトログラムの周波数部（<code>60HZ</code>）<br>
+        ② <code>tape_b_rev.wav</code> 逆再生モールス4文字<br>
+        ③ <code>duet_stereo.wav</code> 差信号(L−R)の3桁数字<br>
+        以上をハイフンで結合した <code>60HZ-XXXX-###</code> 形式で入力せよ。
+      </p>
+      <form id="b-form" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <input type="text" id="b-input" class="bbs-input" style="max-width: 240px;" placeholder="60HZ-????-???" autocomplete="off">
+        <button type="submit" class="retro-btn">照合・封印B解除</button>
+      </form>
+      <div id="b-msg" class="small" style="margin-top: 10px;"></div>
+    </div>
+
+    <div id="b-unlocked" style="display: none; border: 1px solid var(--red); padding: 12px; margin-top: 16px;">
+      <div class="pixel red-bright">【封印B 解除済：60HZ-SORA-432】</div>
+      <p class="mincho small" style="margin: 8px 0 0 0; line-height: 1.9;">
+        第三放送室の録音ログ末尾より復元：<br>
+        「14:32:04 — 水無瀬くん、聞こえる？ 屋上、鍵は閉めないで。もし私が戻らなかったら、このページを『7月20日』で止めておいて。」<br>
+        → 次は <a href="roster99.html">部員名簿（roster99.html）</a> と <a href="../clinic/infirmary.html">保健室記録（ルートC）</a> を照合してください。
+      </p>
+    </div>
+
+    <footer class="site-footer">
+      <div>蒼空学園 第三放送室 — club/60hz.html</div>
+    </footer>
+  </div>
+
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("b-form");
+      var inp = document.getElementById("b-input");
+      var msg = document.getElementById("b-msg");
+      var box = document.getElementById("b-unlocked");
+
+      function showUnlocked() {
+        box.style.display = "block";
+      }
+      if (window.KYUSEI && window.KYUSEI.getState().seals.B) showUnlocked();
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = (inp.value || "").trim().toUpperCase();
+        if (v === "60HZ-SORA-432" || v === "60HZ-CH3-SORA-432") {
+          if (window.KYUSEI) window.KYUSEI.unlockSeal("B");
+          msg.innerHTML = '<span class="red-bright">照合成功。ルートBの封印を解除しました。</span>';
+          showUnlocked();
+        } else {
+          msg.innerHTML = '<span class="dim">不一致。spectrum.html と tape_log.html の3本のWAV解析結果を再確認してください。</span>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -7,7 +7,7 @@
   <meta name="description" content="存在しないページ。観測の第一階層。">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="nowhere">
+<body data-page="nowhere" data-root="">
   <main class="splash-wrap" style="max-width: 620px;">
     <div class="xsmall mono faint" style="margin-bottom: 36px;">
       LAYER 01 // /kyuseishu/nowhere.html // STATUS: UNDEFINED
@@ -24,8 +24,11 @@
       <p class="indent-2 dim" data-v2="さっきもここに来ましたね。まだ何もありません。">
         あなたがリンクを押したから、仕方なくこの黒い余白が表示されています。
       </p>
-      <p class="indent-1" data-glitch>
+      <p class="indent-1" data-glitch data-read-shift="存在していないのは、7月16日の屋上から帰ってこなかった人間の方です。">
         もし「存在しないページ」が存在しているなら、存在していないのは誰のほうでしょうか。
+      </p>
+      <p class="small dim ghost-rule">
+        ヒント：この黒い背景色（#000000）を定義しているスタイルシートの末尾（css/style.css）に、削除ログの退避先と暗号のずらし幅を隠してある。
       </p>
     </div>
 
@@ -41,20 +44,28 @@
     <div class="mincho small" style="border-left: 1px dotted var(--red-dark); padding-left: 14px;">
       <p class="red" data-repeat="すべては正常です。">すべては正常です。</p>
       <p class="dim">
-        これ以上奥へ進む必要はありません。<br>
         引き返すなら：<a href="top.html">［ サイト案内へ戻る ］</a>
       </p>
-      <p style="margin-top: 18px;">
-        それでも1999年7月16日の欠損記録を見るなら：
+      <p style="margin-top: 14px;">
+        1999年7月16日の欠損記録を見るなら：
         <a href="layer2.html">［ 欠損領域（LAYER 02）へ ］</a>
+      </p>
+      <p style="margin-top: 10px;">
+        観測コードを照合するなら：
+        <a href="sys/console.html">［ 観測照合端末（auth.cgi）へ ］</a>
       </p>
     </div>
 
-    <div class="spacer-lg"></div>
+    <div class="spacer-md"></div>
     <div class="xsmall faint align-r">
       <span class="ghost-ink">タイトルまたは「神様、応答なし」を5回押すと、空が白くなります。</span>
     </div>
+
+    <footer class="site-footer">
+      <div>www.救世主 — LAYER 01</div>
+    </footer>
   </main>
+  <script src="js/arg_state.js"></script>
   <script src="js/anomaly.js"></script>
 </body>
 </html>

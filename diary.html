@@ -7,7 +7,7 @@
   <meta name="description" content="1999年7月の観測記録および放棄後の自動追記ログ。">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="diary">
+<body data-page="diary" data-root="">
   <div class="site-frame">
     <header class="site-header">
       <div class="site-header-row">
@@ -40,7 +40,8 @@
             </nav>
             <div class="nav-meta-box">
               <div>記録件数：6件（+自動追記）</div>
-              <div>欠損：1999/07/16</div>
+              <div>欠損：<a href="archive/0716.html" class="red">1999/07/16</a></div>
+              <div style="margin-top: 4px;"><a href="archive/calendar99.html">1999年7月観測暦 →</a></div>
               <div style="margin-top: 6px;"><a href="index.html">← 入口</a></div>
             </div>
           </td>
@@ -52,15 +53,14 @@
               日々の天気、電線の本数、世界の正常性に関する記録。最新が上です。
             </p>
 
-            <!-- Phantom self-updating entry using visitor's current real date -->
             <article class="diary-entry diary-auto">
               <div class="diary-date">
                 <span data-ghost-today="datetime">----/--/-- --:--</span>　［自動更新 / 作成者不在］
                 <img src="img/icon_new.gif" alt="NEW" width="28" height="11" style="vertical-align: middle;">
               </div>
               <div class="diary-body">
-                <p data-v2="また開かれました。あなたの画面の明るさは正常です。" data-v3="まだ探しているのですか。ここは1999年7月20日のままです。">
-                  誰かがこのページを閲覧しています。
+                <p data-v2="また開かれました。あなたの画面の明るさは正常です。" data-v3="まだ探しているのですか。ここは1999年7月16日の午後から動いていません。">
+                  誰かがこのページを閲覧しています（識別子：<span class="mono" data-session-tag>OBS----</span>）。
                 </p>
                 <p class="dim small" data-glitch>
                   外は晴天でしょうか。こちらの空は白すぎて、雲の輪郭が判別できません。すべては正常です。
@@ -68,24 +68,24 @@
               </div>
             </article>
 
-            <!-- Impossible date entry -->
             <article class="diary-entry">
               <div class="diary-date">1999/07/32（晴天）</div>
               <div class="diary-body">
                 <p data-repeat="すべては正常です。">七月はまだ終わらない。</p>
                 <p>カレンダーを破っても同じ日付が出てくる。朝起きて窓を開けると、昨日とまったく同じ角度で白い光が床に落ちている。</p>
-                <p class="red" data-alt="屋上のフェンスは、空への出口でした。">
+                <p class="red" data-alt="屋上のフェンスは、空への出口でした。栞はそこにカメラを置いた。">
                   <span class="redacted">神様、応答なし。</span>　ただ電線だけが低く唸っている。
                 </p>
               </div>
             </article>
 
-            <!-- The final canonical date -->
             <article class="diary-entry">
               <div class="diary-date">1999/07/20（晴天・極度過曝）</div>
               <div class="diary-body">
-                <p data-alt="世界の終わりは晴天でした。空は白く、誰もいませんでした。">世界の終わりは晴天でした。</p>
-                <p>午後二時三十分、教室には誰もいなかった。黒板に書かれた日付は昨日のままで、チョークの粉だけが窓からの光の中で静止していた。</p>
+                <p data-alt="世界の終わりは本当は7月16日でした。今日ではない。">世界の終わりは晴天でした。</p>
+                <p data-read-shift="午後二時三十分、教室には誰もいなかった。黒板に書かれた日付は『7月16日』のままだった。">
+                  午後二時三十分、教室には誰もいなかった。黒板に書かれた日付は昨日のままで、チョークの粉だけが窓からの光の中で静止していた。
+                </p>
                 <p>屋上の鍵は開いていた。見上げると、太陽なのか空なのか分からないほど一面に白かった。救世主という属性は、最初から誰のものでもなかったのかもしれない。</p>
                 <p class="dim small">※ この記事をもって手動更新を終了します。精神、永久保存。</p>
               </div>
@@ -95,7 +95,16 @@
               <div class="diary-date">1999/07/19（薄曇り）</div>
               <div class="diary-body">
                 <p>帰り道のコンクリートの上で、白い蝶がじっとしていた。フラッシュを焚いて写真を撮っても飛ばなかった。</p>
+                <p>保健室の白石先生に「もう一人の生徒は転校しただけだ」と言われた。でも校門の前の電柱に、まだ彼女の声が残っている気がする。</p>
                 <p data-glitch>死んでいるのか、ただ再生が一時停止しているのか分からない。明日も昨日と同じでした。</p>
+              </div>
+            </article>
+
+            <article class="diary-entry" style="border-left: 2px solid var(--red-dark); padding-left: 10px;">
+              <div class="diary-date">1999/07/16（記録欠損）</div>
+              <div class="diary-body">
+                <p class="faint">[ ERR_MISSING_ENTRY : 本文は自動アーカイブにより退避されました ]</p>
+                <p class="small dim">→ <a href="archive/0716.html">退避原本（archive/0716.html）</a> ／ <a href="layer2.html">欠損断片（Layer 2）</a></p>
               </div>
             </article>
 
@@ -111,16 +120,12 @@
               <div class="diary-date">1999/07/01（梅雨の晴れ間）</div>
               <div class="diary-body">
                 <p>電柱の上の変圧器から聞こえる音が、夜中になると人の声のように聞こえることがある。</p>
-                <p>「すべては正常です」と言っているようにも、「接続に失敗しました」と言っているようにも聞こえる。</p>
+                <p>第三放送室の60Hzハム音と同じ高さだ、と栞が笑っていた。テープのB面は逆回転で録ってあるらしい。</p>
                 <p class="small dim" data-revisit-show="2" style="display:none;">
-                  追記：この記録を二度読んだ人へ。<a href="layer2.html">欠損した7月16日の記録</a>はまだサーバー内に残っています。
+                  追記：この記録を二度読んだ人へ。<a href="archive/calendar99.html">7月観測暦</a>と<a href="clinic/pta_notice.html">保護者会通達</a>の日付を照合してください。
                 </p>
               </div>
             </article>
-
-            <div class="align-r small">
-              <a href="layer2.html" class="hidden-link">1999/07/16（欠損）</a>
-            </div>
           </td>
         </tr>
       </tbody>
@@ -131,6 +136,7 @@
       <div id="visit-memory-note"></div>
     </footer>
   </div>
+  <script src="js/arg_state.js"></script>
   <script src="js/anomaly.js"></script>
 </body>
 </html>

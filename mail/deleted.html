@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自動削除ログ退避所 — www.救世主</title>
+  <meta name="description" content="2000年以降に削除された掲示板ログと管理人認証パスワード照合。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="mail_deleted" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>mail / deleted.html</h1>
+        <span class="xsmall pixel red-bright">DELETED LOG VAULT</span>
+      </div>
+      <p class="site-sub"><a href="bbs_old.html">← 旧掲示板ログへ</a>　｜　<a href="../bbs.html">Ⅵ. 掲示板へ</a></p>
+    </header>
+
+    <h2 class="page-title">自動削除ログ退避所（管理者領域）</h2>
+
+    <div class="cgi-terminal">
+      <div class="applet-title">ルートD 封印照合 — 管理人パスワード認証（8文字）</div>
+      <p class="small mincho">
+        2000年2月29日および2003年11月4日に誰かが管理人としてログインし、記事[No.06]・[No.12]を削除した。<br>
+        <a href="../mirror/denpa00.html">DENPA//00の16進ダンプ（P17）</a> または <a href="bbs_old.html">旧掲示板No.04</a> の手がかりから管理人パスワード（8文字）を入力せよ。
+      </p>
+      <form id="d-form" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <input type="text" id="d-input" class="bbs-input" style="max-width: 220px;" placeholder="管理人パスワード8文字" autocomplete="off">
+        <button type="submit" class="retro-btn">認証・封印D解除</button>
+      </form>
+      <div id="d-msg" class="small" style="margin-top: 8px;"></div>
+    </div>
+
+    <div id="d-vault" style="display: none;">
+      <div class="pixel red-bright" style="margin: 14px 0;">【封印D 解除済：ADMIN_PASS = SHIORI99】</div>
+
+      <div class="bbs-post">
+        <div class="bbs-post-head">
+          <span class="bbs-num">[復元 No.12]</span> <span class="bbs-name">元・二年B組 橘</span>
+          <span class="bbs-date">2000/02/29(火) 02:58:10</span>
+        </div>
+        <div class="bbs-msg">水無瀬くん、まだこのサイト見られるんだね。
+学校は結局「佐伯さんは転校した」で押し通したよ。でも去年の夏にあなたが引っ越す前、電算室でずっと「このサイトは誰かが見に来るたびに自分を書き換えるように組んだ」って言ってたのを覚えてる。
+もしこれを読んでいたら、もう1999年7月20日から出てきて。</div>
+      </div>
+
+      <div class="bbs-post">
+        <div class="bbs-post-head">
+          <span class="bbs-num">[アクセス履歴]</span> <span class="bbs-name admin">LOGIN: SHIORI99</span>
+          <span class="bbs-date">2000/02/29 03:12:44 / 2003/11/04 02:45:01</span>
+        </div>
+        <div class="bbs-msg">削除実行元：REMOTE_ADDR = 蒼空学園 職員室端末 / および 2003年は水無瀬透本人（新住所回線）からの最終アクセス記録。
+コメント：「ごめん、橘。消したのは学校の人間じゃない。僕が自分で隠したんだ。外の世界が『本当のこと』で上書きされる前に、ここだけ晴天のまま残したかった。」</div>
+      </div>
+
+      <p class="small dim" style="margin-top: 16px;">
+        → これで最後のパズルピースが揃った。<a href="../sys/index_of.html">システム管理ディレクトリ（sys/index_of.html）</a> と <a href="../sys/observer.html">鏡像プロトコル（ルートE）</a> へ進み、すべての矛盾を統合せよ。
+      </p>
+    </div>
+
+    <footer class="site-footer">
+      <div>www.救世主 — mail/deleted.html</div>
+    </footer>
+  </div>
+
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("d-form");
+      var inp = document.getElementById("d-input");
+      var msg = document.getElementById("d-msg");
+      var vault = document.getElementById("d-vault");
+
+      function openVault() {
+        vault.style.display = "block";
+      }
+      if (window.KYUSEI && (window.KYUSEI.getState().seals.D || window.KYUSEI.hasFlag("admin_pass_known"))) {
+        openVault();
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = (inp.value || "").trim().toUpperCase();
+        if (v === "SHIORI99" || v === "ADMIN_PASS=SHIORI99") {
+          if (window.KYUSEI) {
+            window.KYUSEI.unlockSeal("D");
+            window.KYUSEI.setFlag("admin_pass_known", true);
+          }
+          msg.innerHTML = '<span class="red-bright">認証成功。削除ログを復元し、ルートD封印を解除しました。</span>';
+          openVault();
+        } else {
+          msg.innerHTML = '<span class="dim">パスワードが違います。mirror/denpa00.html の16進ダンプまたは mail/bbs_old.html No.04 を確認してください。</span>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

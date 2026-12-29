@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>終端分岐 — 1999/07/20 14:32 屋上にて</title>
+  <meta name="description" content="5つの結末への分岐点。あなたが信じる真実を選択する場所。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="end_gate" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger data-alt="1999/07/16 14:32 — 屋上のフェンス際">終端分岐 // 屋上にて</h1>
+        <span class="xsmall pixel red-bright">TERMINAL JUDGMENT</span>
+      </div>
+      <p class="site-sub"><a href="../sys/console.html">← 観測照合端末へ</a>　｜　<a href="../top.html">サイト案内へ</a></p>
+    </header>
+
+    <div class="align-c" style="margin: 14px 0 22px 0;">
+      <img src="../img/rooftop.jpg" data-img-v2="../img/rooftop_v2.jpg" alt="蒼空学園 屋上" width="384" height="288" style="border: 1px solid var(--border); max-width: 100%; height: auto;">
+    </div>
+
+    <div class="mincho" style="line-height: 2.1; margin-bottom: 24px;">
+      <p>あなたは1999年7月の記録をここまで辿り着いた。手元には互いに矛盾する物証と、三つの異なる真実仮説がある。</p>
+      <p class="dim small">※ どの結末を選んでも進行は失われません（何度でも戻り、別の結末や真エンディングへ到達できます）。</p>
+    </div>
+
+    <h2 class="page-title">四つの解釈と結末（通常エンディング分岐）</h2>
+
+    <table class="retro-table">
+      <tbody>
+        <tr>
+          <th><a href="end_a.html" class="red-bright">END A「晴天の継承」</a></th>
+          <td><strong>第一仮説（救世主属性説）を受け入れる。</strong><br>世界は本当に晴天のまま終わっていた。あなたが次の「救世主」属性を引き継ぐ。</td>
+        </tr>
+        <tr>
+          <th><a href="end_b.html">END B「臨床記録・終了」</a></th>
+          <td><strong>第二仮説（臨床解離説）を受け入れる。</strong><br>すべては水無瀬透の解離と記憶改竄だったと結論づけ、症例0720のサーバーを閉じる。</td>
+        </tr>
+        <tr>
+          <th><a href="end_c.html">END C「永久保存（#000000）」</a></th>
+          <td><strong>肉体仮所有契約に署名する。</strong><br>現実の明日を捨て、黒いHTMLと60Hzの夜の中に自らの精神を永久保存する。</td>
+        </tr>
+        <tr>
+          <th><a href="end_d.html">END D「削除済の明日」</a></th>
+          <td><strong>第三仮説（学校隠蔽・自動スクリプト説）で断ち切る。</strong><br>偽造された転校記録と自動更新ループを破壊し、1999年7月20日を終わらせる。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr class="red-hr">
+
+    <h2 class="page-title">[P22] 真の結末 — 統合観測ゲート（全5封印が必要）</h2>
+
+    <div id="true-status-box" class="cgi-terminal">
+      <div class="applet-title">現在の封印解除数：<span id="seal-summary" class="red-bright">0 / 5</span></div>
+      <div id="true-locked-msg" class="small dim">
+        真の結末「観測者、あるいは最初の昨日」へ至るには、5つの調査路線（A・B・C・D・E）すべての封印を解除し、三つの仮説の矛盾を統合する必要があります。<br>
+        未解除の封印は <a href="../sys/console.html">観測照合端末（sys/console.html）</a> で確認できます。
+      </div>
+
+      <form id="true-gate-form" style="display: none; margin-top: 12px;">
+        <p class="small red-bright mincho">
+          全5路線の封印解除を確認しました。最後の統合質問に答え、1999年7月16日から続く循環の正体を証明せよ。
+        </p>
+        <div style="margin-bottom: 12px;">
+          <div class="small bright">統合問1. 1999年7月16日の「失踪」と7月20日の「サイト凍結」の関係は？</div>
+          <select id="tq1" class="bbs-input" style="max-width: 100%; margin-top: 4px;">
+            <option value="">-- 選択 --</option>
+            <option value="illusion">どちらも起きていない幻覚だった</option>
+            <option value="memorial">7/16に佐伯栞が消え、学校が隠蔽したため、水無瀬透が7/20に彼女を保存する器としてこのサイトを凍結した</option>
+            <option value="alien">60Hzの電波が物理的に時間軸を壊した</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 12px;">
+          <div class="small bright">統合問2. なぜ掲示板はあなたの行動を知り、日記は今日の日付で更新され続けたのか？</div>
+          <select id="tq2" class="bbs-input" style="max-width: 100%; margin-top: 4px;">
+            <option value="">-- 選択 --</option>
+            <option value="mirror">水無瀬が残した鏡像スクリプト（OBSERVATION_LOOP）が、訪れた観測者自身を「次の救世主」として映し返しているから</option>
+            <option value="hacker">第三者のハッカーがリアルタイムで監視していたから</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 12px;">
+          <div class="small bright">統合問3. 佐伯栞の青いノート（縦読み）に残された最後の6文字の返事は？</div>
+          <input type="text" id="tq3" class="bbs-input" style="max-width: 240px; margin-top: 4px;" placeholder="ひらがな6文字 または ローマ字" autocomplete="off">
+        </div>
+        <button type="submit" class="retro-btn">すべての記憶を統合し、真の結末を開く</button>
+        <div id="true-err" class="small red" style="margin-top: 8px;"></div>
+      </form>
+    </div>
+
+    <footer class="site-footer">
+      <div>www.救世主 — end/gate.html</div>
+    </footer>
+  </div>
+
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script>
+    (function () {
+      if (!window.KYUSEI) return;
+      var cnt = window.KYUSEI.sealCount();
+      document.getElementById("seal-summary").textContent = cnt + " / 5";
+      if (cnt >= 5) {
+        document.getElementById("true-locked-msg").style.display = "none";
+        document.getElementById("true-gate-form").style.display = "block";
+      }
+
+      var form = document.getElementById("true-gate-form");
+      var err = document.getElementById("true-err");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v1 = document.getElementById("tq1").value;
+        var v2 = document.getElementById("tq2").value;
+        var v3 = (document.getElementById("tq3").value || "").trim().toUpperCase();
+        if (v1 === "memorial" && v2 === "mirror" && (v3 === "そらのむこう" || v3 === "SORANOMUKOU" || v3 === "空の向こう")) {
+          window.KYUSEI.setFlag("true_end_unlocked", true);
+          window.location.href = "end_true.html";
+        } else {
+          err.textContent = "統合に失敗しました。archive/shiori_memo.html、clinic/truth_c.html、sys/cron_log.html の証言を再確認してください。";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

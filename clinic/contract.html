@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>肉体仮所有契約書（未署名） — www.救世主</title>
+  <meta name="description" content="肉体、仮所有。精神、永久保存。XOR暗号化された契約原本。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="clinic_contract" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>clinic / contract.html</h1>
+        <span class="xsmall pixel red">肉体仮所有契約書</span>
+      </div>
+      <p class="site-sub"><a href="infirmary.html">← 保健室メモへ</a>　｜　<a href="../essay.html">Ⅳ. 思考実験へ</a></p>
+    </header>
+
+    <h2 class="page-title">肉体仮所有および精神永久保存に関する覚書</h2>
+
+    <div class="essay-block" style="border: 1px solid var(--border); padding: 14px; background-color: var(--bg-panel);">
+      <p>第一条　甲（現在の観測者）は、現有する肉体を「仮所有物」と認め、1999年7月20日をもって所有権を留保しないものとする。</p>
+      <p>第二条　乙（www.救世主 サーバー領域）は、甲および佐伯栞の思考・日記・視覚断片をHTML形式にて永久保存する義務を負う。</p>
+      <p>第三条　甲が本契約書を二度目以降に閲覧した場合、契約は自動的に更新される。</p>
+      <p class="align-r small dim" style="margin-top: 18px;">
+        作成日：1999年7月19日 深夜2時<br>
+        署名欄：<span class="red" data-read-shift="署名済：あなた（OBS）">［ 未署名 ］</span>
+      </p>
+    </div>
+
+    <div class="applet-box">
+      <div class="applet-title">[P15] 契約書末尾・XOR暗号化封印コード（ルートC封印鍵）</div>
+      <div class="cipher-box">6372737c6f740864757a627f627660696f757d7469</div>
+      <p class="xsmall dim">
+        注記：この16進バイト列は、表の最終更新日4桁（ASCII文字列 <code>0720</code>）との繰り返し排他的論理和（XOR）で暗号化されている。<br>
+        （例：先頭バイト <code>0x63</code> XOR <code>'0'</code>(0x30) = <code>0x53</code> = <code>'S'</code>）
+      </p>
+      <form id="xor-form" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+        <input type="text" id="xor-input" class="bbs-input" style="max-width: 240px;" placeholder="復号語（例: TEMPORARY_BODY）" autocomplete="off">
+        <button type="submit" class="retro-btn">照合・封印C解除</button>
+      </form>
+      <div id="xor-res" class="small" style="margin-top: 8px;"></div>
+    </div>
+
+    <footer class="site-footer">
+      <div>www.救世主 — clinic/contract.html</div>
+    </footer>
+  </div>
+
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("xor-form");
+      var inp = document.getElementById("xor-input");
+      var res = document.getElementById("xor-res");
+      if (window.KYUSEI && window.KYUSEI.getState().seals.C) {
+        res.innerHTML = '<span class="red-bright">【封印C 解除済：TEMPORARY_BODY】→ <a href="truth_c.html">診察カード原本を見る</a></span>';
+      }
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = (inp.value || "").trim().toUpperCase();
+        if (v === "TEMPORARY_BODY" || v === "SEAL_C:TEMPORARY_BODY") {
+          if (window.KYUSEI) {
+            window.KYUSEI.unlockSeal("C");
+            window.KYUSEI.setFlag("truth_c_unlocked", true);
+          }
+          res.innerHTML = '<span class="red-bright">【封印C 解除】XOR原本照合一致。→ <a href="truth_c.html">削除された診察カード原本（truth_c.html）へ</a></span>';
+        } else {
+          res.innerHTML = '<span class="dim">不一致。16進文字列をキー "0720" で繰り返しXOR復号してください。</span>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

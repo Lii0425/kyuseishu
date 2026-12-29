@@ -1033,3 +1033,235 @@ body.alt-world .world-return-bar {
     gap: 6px;
   }
 }
+
+/* ============================================================
+   ARG v2 EXTENSIONS — Forensic Applets, Directory Indices,
+   Safe-Mode, Reading Mutations & Narrative Rupture
+   [P03] 退避ログ: mail/deleted.html // SHIFT_KEY: 7 (七日ずらし)
+   ============================================================ */
+
+.ghost-rule::after {
+  content: " [退避: mail/deleted.html | SHIFT:+7]";
+  color: var(--bg);
+  font-size: 10px;
+}
+
+body.alt-world .ghost-rule::after {
+  color: var(--red);
+}
+
+.is-mutated {
+  color: var(--red-bright);
+  transition: color 0.4s ease;
+}
+
+body.safe-mode .is-glitching {
+  letter-spacing: inherit;
+}
+
+.safe-mode-bar {
+  margin-top: 10px;
+  font-size: 10px;
+  color: var(--fg-faint);
+}
+
+/* Narrative VHS Rupture Overlay (disabled in safe-mode) */
+.rupture-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #050000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.rupture-inner {
+  text-align: center;
+  max-width: 420px;
+}
+
+.rupture-inner img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #6e0e0e;
+  filter: contrast(1.4);
+}
+
+.rupture-caption {
+  margin-top: 10px;
+  font-family: var(--font-mincho);
+  font-size: 13px;
+  color: #cc1a1a;
+  letter-spacing: 0.16em;
+}
+
+/* 1999 Apache Directory Index */
+.dir-index {
+  font-family: "Courier New", "MS Gothic", monospace;
+  font-size: 12px;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 24px 0;
+}
+
+.dir-index th,
+.dir-index td {
+  padding: 5px 8px;
+  border-bottom: 1px dotted var(--border-dim);
+  text-align: left;
+  vertical-align: top;
+}
+
+.dir-index th {
+  color: var(--fg-dim);
+  border-bottom: 1px solid var(--border);
+}
+
+/* 1999 Forensic Canvas Applet Box */
+.applet-box {
+  border: 2px inset #4a4a4a;
+  background-color: var(--bg-panel);
+  padding: 12px;
+  margin: 16px 0 24px 0;
+}
+
+.applet-title {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--fg-bright);
+  border-bottom: 1px dotted var(--border);
+  padding-bottom: 5px;
+  margin: 0 0 10px 0;
+}
+
+.applet-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  background-color: #050505;
+  margin: 10px 0;
+  image-rendering: pixelated;
+}
+
+.applet-pre {
+  background-color: #050505;
+  color: #cccccc;
+  border: 1px solid var(--border-dim);
+  padding: 8px;
+  font-family: "Courier New", "MS Gothic", monospace;
+  font-size: 11px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 10px 0 0 0;
+}
+
+body.alt-world .applet-pre {
+  background-color: #f6f6f0;
+  color: #141414;
+}
+
+/* 1999 July Calendar Table */
+.cal-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  margin: 14px 0 22px 0;
+}
+
+.cal-table th,
+.cal-table td {
+  border: 1px solid var(--border-dim);
+  padding: 6px 4px;
+  vertical-align: top;
+  width: 14.28%;
+  height: 54px;
+}
+
+.cal-table th {
+  height: auto;
+  text-align: center;
+  background-color: var(--bg-panel);
+  color: var(--fg-dim);
+}
+
+.cal-anomaly {
+  background-color: rgba(158, 21, 21, 0.14);
+  color: var(--red-bright);
+}
+
+/* CGI Terminal & Seal Matrix */
+.cgi-terminal {
+  border: 1px solid var(--border);
+  background-color: var(--bg-panel);
+  padding: 14px;
+  margin: 16px 0 24px 0;
+}
+
+.seal-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  margin: 14px 0;
+}
+
+.seal-table th,
+.seal-table td {
+  border: 1px solid var(--border-dim);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.seal-ok {
+  color: var(--red-bright);
+  font-family: var(--font-pixel);
+}
+
+.seal-locked {
+  color: var(--fg-faint);
+  font-family: var(--font-pixel);
+}
+
+.cipher-box {
+  border: 1px dashed var(--border);
+  background-color: var(--bg-inset);
+  padding: 10px;
+  font-family: "Courier New", "MS Gothic", monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+}
+
+.ending-frame {
+  max-width: 640px;
+  margin: 36px auto 80px auto;
+  padding: 20px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-panel);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+@media (max-width: 680px) {
+  .cal-table th,
+  .cal-table td {
+    padding: 4px 2px;
+    font-size: 10px;
+    height: 44px;
+  }
+
+  .dir-index {
+    font-size: 11px;
+  }
+}

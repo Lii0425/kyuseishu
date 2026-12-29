@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>白石医師・臨床所見（症例0720） — www.救世主</title>
+  <meta name="description" content="校医・白石慶一による症例0720臨床報告書とヴィジュネル暗号付録。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="clinic_shiraishi" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>clinic / shiraishi.html</h1>
+        <span class="xsmall pixel dim">CASE 0720 // 臨床所見</span>
+      </div>
+      <p class="site-sub"><a href="infirmary.html">← 保健室メモへ</a>　｜　<a href="contract.html">肉体仮所有契約書</a></p>
+    </header>
+
+    <h2 class="page-title">臨時臨床所見書（校医：白石 慶一 / 1999/07/18）</h2>
+
+    <table class="retro-table">
+      <tbody>
+        <tr><th>症例番号</th><td class="mono">CASE-99-0720</td></tr>
+        <tr><th>診断仮説（第二仮説）</th><td>急性解離性遁走および同一性錯乱（喪失対象の人格取り込み）</td></tr>
+        <tr><th>所見要旨</th><td>対象生徒は7月16日の衝撃以降、「失われた友人（佐伯栞）」の視点・利き手・写真部機材を自らのプロフィールに統合し、インターネット上の個人サイト（www.救世主）を「精神の永久保存装置」と称して更新し続けている。</td></tr>
+        <tr><th>校内処置</th><td>学園理事会より外部への情報流出防止を要請されたため、表向きの名簿・保護者通知は「転校」として統一する。ただし個人の良心として、真の診察カード原本は別ファイルへ退避させる。</td></tr>
+      </tbody>
+    </table>
+
+    <div class="applet-box">
+      <div class="applet-title">[P13] 鍵タグ（Base64）</div>
+      <div class="cipher-box">VklHRU5FUkVfS0VZPU1JTkFTRQ==</div>
+      <div class="xsmall dim">※ Base64デコードすると、下の秘匿所見を解くヴィジュネル暗号（Vigenère）の鍵単語（担当生徒の姓・英大文字6文字）が得られる。</div>
+    </div>
+
+    <div class="applet-box">
+      <div class="applet-title">[P14] 白石医師・私的秘匿所見（Vigenère暗号）</div>
+      <div class="cipher-box">SPBSL_ZQAFED // YZTBCC:GXQAIU/XDCGH_U.LFUY</div>
+      <p class="xsmall dim">
+        ヒント：P13で得た6文字の鍵を使い、ヴィジュネル復号（各文字から鍵文字の位置を引く）を行うと、12文字の合言葉（<code>G____ _E____</code>）と原本ファイルのURLが現れる。
+      </p>
+      <form id="vig-form" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
+        <input type="text" id="vig-input" class="bbs-input" style="max-width: 220px;" placeholder="復号された12文字合言葉" autocomplete="off">
+        <button type="submit" class="retro-btn">診察カード原本を解錠</button>
+      </form>
+      <div id="vig-res" class="small" style="margin-top: 8px;"></div>
+    </div>
+
+    <footer class="site-footer">
+      <div>白石クリニック / 蒼空学園校医控 — clinic/shiraishi.html</div>
+    </footer>
+  </div>
+
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("vig-form");
+      var inp = document.getElementById("vig-input");
+      var res = document.getElementById("vig-res");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = (inp.value || "").trim().toUpperCase();
+        if (v === "GHOST_VESSEL" || v === "GHOSTVESSEL") {
+          if (window.KYUSEI) window.KYUSEI.setFlag("truth_c_unlocked", true);
+          res.innerHTML =
+            '<span class="red-bright">復号一致（GHOST_VESSEL）。</span><br>' +
+            '→ <a href="truth_c.html">削除された診察カード原本（clinic/truth_c.html）を開く</a>';
+        } else {
+          res.innerHTML = '<span class="dim">不一致。Base64鍵（MINASE）で SPBSL_ZQAFED をヴィジュネル復号してください。</span>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

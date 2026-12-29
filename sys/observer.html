@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鏡像プロトコル（観測者照合） — www.救世主</title>
+  <meta name="description" content="観測者の行動記録照合と三つの矛盾監査。ルートE封印解除ページ。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="sys_observer" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger data-alt="鏡像プロトコル // 観測者はあなた">sys / observer.html</h1>
+        <span class="xsmall pixel red-bright">MIRROR PROTOCOL // ROUTE E</span>
+      </div>
+      <p class="site-sub"><a href="index_of.html">← /sys/ 目録へ</a>　｜　<a href="console.html">観測照合端末へ</a></p>
+    </header>
+
+    <h2 class="page-title">鏡像プロトコル — 現在の観測者プロファイル</h2>
+
+    <div class="applet-box">
+      <div class="applet-title">あなたがこのサイトに残した観測痕跡（ローカル記録より生成）</div>
+      <pre id="mirror-report" class="applet-pre">解析中...</pre>
+      <p class="xsmall dim" style="margin: 8px 0 0 0;">
+        ※ 外部サーバーへの送信・個人情報収集は一切行っていません。すべてあなた自身のブラウザ内（localStorage）に刻まれた探索履歴です。
+      </p>
+    </div>
+
+    <div class="cgi-terminal">
+      <div class="applet-title">[P19] 最終矛盾監査 — ルートE封印解除（OBSERVER_ZERO）</div>
+      <p class="small mincho">
+        複数の日記・名簿・写真・臨床記録・旧掲示板を照合し、<strong>1999年7月の3つの矛盾</strong>に正しく回答せよ。
+      </p>
+
+      <form id="audit-form">
+        <div style="margin-bottom: 14px;">
+          <div class="small bright">問1. 1999年7月16日 14:32に屋上で実際に姿を消し、カメラ（QV-10A #04）を残したのは誰か？</div>
+          <select id="q1" class="bbs-input" style="max-width: 100%; margin-top: 4px;">
+            <option value="">-- 選択してください --</option>
+            <option value="tooru">水無瀬 透（管理人本人）</option>
+            <option value="shiori">佐伯 栞（写真部兼放送部）</option>
+            <option value="kurose">黒瀬 慎一（電算部長 K.S）</option>
+            <option value="nobody">最初から誰も存在しなかった</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <div class="small bright">問2. 表の日記（7月20日）と保護者会通達（7月22日）とEXIF原本（7月16日）が食い違っている本当の理由は？</div>
+          <select id="q2" class="bbs-input" style="max-width: 100%; margin-top: 4px;">
+            <option value="">-- 選択してください --</option>
+            <option value="supernatural">7月20日に物理的に世界が滅亡したから</option>
+            <option value="pure_delusion">佐伯栞という人物が水無瀬の純粋な妄想だったから</option>
+            <option value="both">学校が「転校」として隠蔽し、喪失の衝撃を受けた水無瀬が7月20日に記録を書き換えて彼女を器として保存したから</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <div class="small bright">問3. 思考実験（essay.html）と電波塔（denpa00.html）の「白昼・過曝領域」に分割されていた結合キーワードは？</div>
+          <input type="text" id="q3" class="bbs-input" style="max-width: 260px; margin-top: 4px;" placeholder="例: XX_XXXXXXXX" autocomplete="off">
+        </div>
+
+        <button type="submit" class="retro-btn">矛盾監査を実行・封印E解除</button>
+      </form>
+      <div id="audit-msg" class="small" style="margin-top: 12px;"></div>
+    </div>
+
+    <div id="e-unlocked" style="display: none; border: 1px solid var(--red); padding: 14px; margin-top: 16px;">
+      <div class="pixel red-bright">【封印E 解除済：OBSERVER_ZERO】</div>
+      <p class="mincho small" style="margin: 8px 0; line-height: 1.9;">
+        すべての矛盾が統合された。あなたが今ここで「救世主、属性」を観測している理由——それは、誰かが思い出し続けるかぎり、1999年7月16日の佐伯栞も、彼女を保存しようとした水無瀬透も、まだ完全には消えていないからだ。<br>
+        → <a href="../end/gate.html" class="red-bright"><strong>終端分岐（end/gate.html — 1999/07/20 14:32 屋上にて）へ進む</strong></a>
+      </p>
+    </div>
+
+    <footer class="site-footer">
+      <div>www.救世主 — sys/observer.html</div>
+    </footer>
+  </div>
+
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script>
+    (function () {
+      var rep = document.getElementById("mirror-report");
+      if (window.KYUSEI && rep) {
+        var st = window.KYUSEI.getState();
+        var visitedCount = Object.keys(st.visited || {}).length;
+        var seals = ["A", "B", "C", "D", "E"].map(function (k) {
+          return k + ":" + (st.seals[k] ? "解除" : "未");
+        }).join(" / ");
+        var lines = [
+          "OBSERVER_ID   : " + st.sessionTag,
+          "VISITED_PAGES : " + visitedCount + " ページを観測済",
+          "WORLD_FLIPS   : 白昼・過曝領域への切替 " + (st.worldFlips || 0) + " 回",
+          "PHOTO_STARES  : " + (st.photoStares.length ? st.photoStares.join(", ") : "まだ拡大観測なし"),
+          "BBS_WRITES    : " + (st.bbsPosts || 0) + " 件の書き込み",
+          "ROUTE_SEALS   : " + seals,
+          "--------------------------------------------------",
+          "STATUS        : あなたの視線を確認しました。もう「他人事」ではありません。"
+        ];
+        rep.textContent = lines.join("\n");
+
+        // Foreshadowed narrative horror rupture on first arrival with 6+ pages explored
+        if (visitedCount >= 5) {
+          setTimeout(function () {
+            window.KYUSEI.triggerRupture("observer_mirror", "鏡像照合完了 — いま画面を見つめているのは、誰ですか。");
+          }, 1800);
+        }
+      }
+
+      var box = document.getElementById("e-unlocked");
+      if (window.KYUSEI && window.KYUSEI.getState().seals.E) {
+        box.style.display = "block";
+      }
+
+      var form = document.getElementById("audit-form");
+      var msg = document.getElementById("audit-msg");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var a1 = document.getElementById("q1").value;
+        var a2 = document.getElementById("q2").value;
+        var a3 = (document.getElementById("q3").value || "").trim().toUpperCase();
+        if (a1 === "shiori" && a2 === "both" && (a3 === "NO_TOMORROW" || a3 === "NOTOMORROW" || a3 === "SORANOMUKOU")) {
+          if (window.KYUSEI) {
+            window.KYUSEI.unlockSeal("E");
+            window.KYUSEI.setFlag("p19_solved", true);
+          }
+          msg.innerHTML = '<span class="red-bright">全3問一致。コード「OBSERVER_ZERO」発行・ルートE封印を解除しました。</span>';
+          box.style.display = "block";
+        } else {
+          msg.innerHTML = '<span class="dim">一部が矛盾しています。archive/0716.html、clinic/truth_c.html、および白昼領域での essay.html＋mirror/denpa00.html を再確認してください。</span>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

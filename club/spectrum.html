@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>波形・スペクトル簡易観測器 — 第三放送室</title>
+  <meta name="description" content="WAV音声のリアルタイムFFTスペクトログラム、逆再生、ステレオ左右・差信号分離を行う放送部解析ツール。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="club_spectrum" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>SPECTRUM_LAB.CGI</h1>
+        <span class="xsmall pixel dim">第三放送室 // 音声解析装置</span>
+      </div>
+      <p class="site-sub">
+        <a href="broadcast.html">← 第三放送室へ</a>　｜　
+        <a href="tape_log.html">モールス対照表</a>　｜　
+        <a href="60hz.html">60Hz照合へ →</a>
+      </p>
+    </header>
+
+    <h2 class="page-title">音声波形・スペクトル簡易観測器 (v1.99)</h2>
+
+    <p class="small dim">
+      ※ 音声はすべて実在するWAVファイルをブラウザ内で実計算（FFT・PCM反転・位相差分離）しています。外部ソフト（Audacity等）で解析したい場合は各WAVファイルを直接ダウンロードしてください。
+      <button type="button" id="btn-lab-stop" class="retro-btn" style="margin-left: 8px;">■ 全音声停止</button>
+    </p>
+
+    <!-- P09: REAL SPECTROGRAM -->
+    <section class="applet-box">
+      <div class="applet-title">[P09] TAPE-A : signal_60hz.wav — 周波数スペクトログラム解析</div>
+      <p class="small dim" style="margin: 0 0 8px 0;">
+        60Hz変圧器音の帯域外（1100Hz〜4300Hz）に焼き込まれた文字をFFTで可視化します。
+      </p>
+      <div class="btn-row">
+        <button type="button" id="btn-render-spec" class="retro-btn">スペクトログラム描画</button>
+        <button type="button" id="btn-play-spec" class="retro-btn">▶ 原音再生</button>
+        <a href="../audio/signal_60hz.wav" download class="retro-btn" style="text-decoration:none;">↓ WAV保存</a>
+      </div>
+      <div id="spec-status" class="xsmall red-bright" style="margin-top: 6px;">待機中</div>
+      <canvas id="spec-canvas" class="applet-canvas" width="360" height="160"></canvas>
+    </section>
+
+    <!-- P10: REAL REVERSED AUDIO -->
+    <section class="applet-box">
+      <div class="applet-title">[P10] TAPE-B : tape_b_rev.wav — 逆回転再生・モールス波形抽出</div>
+      <p class="small dim" style="margin: 0 0 8px 0;">
+        B面に逆回転で収録された音声を反転再生し、784Hz帯のモールス点（短）・線（長）を赤バーで可視化します。
+      </p>
+      <div class="btn-row">
+        <button type="button" id="btn-rev-fwd" class="retro-btn">▶ 通常再生（逆回転のまま）</button>
+        <button type="button" id="btn-rev-back" class="retro-btn">◀ 逆再生（正順復元）</button>
+        <a href="../audio/tape_b_rev.wav" download class="retro-btn" style="text-decoration:none;">↓ WAV保存</a>
+      </div>
+      <div id="rev-status" class="xsmall red-bright" style="margin-top: 6px;">待機中</div>
+      <canvas id="rev-canvas" class="applet-canvas" width="360" height="70"></canvas>
+      <div class="xsmall dim">
+        ※ 復元後の4文字モールス信号：<code>... / --- / .-. / .-</code> の形を波形と耳で確認し、<a href="tape_log.html">モールス表</a>で解読してください。
+      </div>
+    </section>
+
+    <!-- P11: REAL STEREO L / R / L-R -->
+    <section class="applet-box">
+      <div class="applet-title">[P11] TAPE-C : duet_stereo.wav — ステレオ左右分離・逆位相(L−R)抽出</div>
+      <p class="small dim" style="margin: 0 0 8px 0;">
+        左(L)には2桁、右(R)には別の2桁、さらに中央伴奏の裏に<strong>逆位相（L−Rでのみ浮かぶ）の3桁数字</strong>が隠されています。
+      </p>
+      <div class="btn-row">
+        <button type="button" class="retro-btn" data-stereo-mode="MIX">▶ 通常再生 (L+R)</button>
+        <button type="button" class="retro-btn" data-stereo-mode="L">L のみ (660Hz)</button>
+        <button type="button" class="retro-btn" data-stereo-mode="R">R のみ (880Hz)</button>
+        <button type="button" class="retro-btn" data-stereo-mode="DIFF">L − R 差信号 (432Hz)</button>
+        <a href="../audio/duet_stereo.wav" download class="retro-btn" style="text-decoration:none;">↓ WAV保存</a>
+      </div>
+      <div id="stereo-status" class="xsmall red-bright" style="margin-top: 6px;">待機中</div>
+      <canvas id="stereo-canvas" class="applet-canvas" width="360" height="70"></canvas>
+      <div class="xsmall dim">
+        ヒント：L（<code>----- --...</code>）、R（<code>.---- -....</code>）、L−R（後半に出現する3桁：<code>....- ...-- ..---</code>）。解読したら <a href="60hz.html">60Hz周波数記録</a> へ。
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>蒼空学園 第三放送室 — club/spectrum.html</div>
+    </footer>
+  </div>
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script src="../js/forensics.js"></script>
+</body>
+</html>

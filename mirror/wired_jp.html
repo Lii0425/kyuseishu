@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>境界線通信 (WIRED.JP) — 残骸</title>
+  <meta name="description" content="肉体は不要である。スクリプト変数に眠る記憶断片。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="mirror_wired" data-root="../">
+  <main class="splash-wrap" style="max-width: 600px;">
+    <div class="xsmall mono dim" style="margin-bottom: 24px;">
+      MIRROR // WIRED.JP // PROTOCOL_LAYER_07
+    </div>
+
+    <h1 class="mincho bright" style="font-size: 16px; font-weight: normal; letter-spacing: 0.22em;" data-world-trigger>
+      境界線通信 — 肉体は端末に過ぎない
+    </h1>
+
+    <div class="spacer-sm"></div>
+
+    <div class="mincho" style="line-height: 2.2;">
+      <p>もしあなたがまだ肉体の中にいるなら、画面の文字はただの光の粒に見えるだろう。</p>
+      <p class="indent-1 dim">しかしスクリプト（<code>js/anomaly.js</code>）は記憶を運んでいる。変数 <code>window._k99_archive</code> に並んだ数値列をそれぞれ <code>XOR 3</code> で文字コードに戻せば、閉鎖されたWebRingの在処と識別語が現れる。</p>
+    </div>
+
+    <div class="applet-box">
+      <div class="applet-title">[P04] 簡易デコード確認（js/anomaly.js の _k99_archive）</div>
+      <div class="cipher-box small">
+        _k99_archive = [110, 106, 113, 113, 108, 113, 44, 116, 102, 97, 113, 106, 109, 100, 45, 107, 119, 110, 111, 127, 84, 74, 81, 70, 71]
+      </div>
+      <button type="button" id="btn-decode-p04" class="retro-btn">スクリプト変数を XOR 3 展開する</button>
+      <pre id="p04-out" class="applet-pre">待機中（開発者ツールから手動で String.fromCharCode(..._k99_archive.map(n=>n^3)) を実行しても同一結果になります）</pre>
+    </div>
+
+    <div class="spacer-sm"></div>
+    <p class="small">
+      <a href="../links.html">← Ⅶ. リンク集へ戻る</a>　｜　
+      <a href="../404.html">404 内部ダンプを確認する</a>
+    </p>
+
+    <footer class="site-footer">
+      <div>WIRED.JP Mirror — www.救世主</div>
+    </footer>
+  </main>
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById("btn-decode-p04");
+      var out = document.getElementById("p04-out");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        if (!window._k99_archive) return;
+        var decoded = window._k99_archive.map(function (n) { return String.fromCharCode(n ^ 3); }).join("");
+        var parts = decoded.split("|");
+        out.innerHTML =
+          "DECODED : " + decoded + "\n" +
+          "LINK    : <a href='../" + parts[0] + "'>" + parts[0] + "</a>\n" +
+          "KEYWORD : " + (parts[1] || "");
+      });
+    })();
+  </script>
+</body>
+</html>

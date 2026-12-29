@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ⅵ. 掲示板 — www.救世主</title>
-  <meta name="description" content="1999年からの過去ログが残る掲示板。管理人不在、自動応答稼動中。">
+  <meta name="description" content="1999年からの過去ログが残る掲示板。管理人不在、自動応答および鏡像記録稼動中。">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="bbs">
+<body data-page="bbs" data-root="">
   <div class="site-frame">
     <header class="site-header">
       <div class="site-header-row">
@@ -39,8 +39,9 @@
               </ul>
             </nav>
             <div class="nav-meta-box">
-              <div>投稿保存：端末ローカル</div>
-              <div class="xsmall dim">荒らし・存在否定の書き込みは自動削除されます。</div>
+              <div>過去ログ：</div>
+              <div><a href="mail/bbs_old.html">旧ログ（No.01〜07）</a></div>
+              <div><a href="mail/deleted.html" class="dim">削除ログ退避所</a></div>
             </div>
           </td>
 
@@ -48,7 +49,7 @@
             <h2 class="page-title">Ⅵ. 掲示板</h2>
 
             <p class="small dim" style="margin-bottom: 14px;">
-              足跡や感想、世界の異常を見つけた場合はこちらに残してください。管理人は1999年7月20日以降不在ですが、書き込みは記録されます。
+              足跡や感想、世界の異常を見つけた場合はこちらに残してください。管理人は1999年7月20日以降不在ですが、あなたの行動と書き込みは記録されます。
             </p>
 
             <div class="bbs-form-box">
@@ -71,16 +72,22 @@
             <div id="bbs-list" aria-live="polite">
               <!-- Populated by js/bbs.js -->
             </div>
+
+            <div class="spacer-sm"></div>
+            <p class="xsmall dim align-r">
+              <a href="mail/bbs_old.html">[ 過去ログ倉庫（1999年5月〜7月）を読む ]</a>
+            </p>
           </td>
         </tr>
       </tbody>
     </table>
 
     <footer class="site-footer">
-      <div>www.救世主 — Ⅵ. 掲示板 (CGI Emulation v1.04)</div>
+      <div>www.救世主 — Ⅵ. 掲示板 (CGI Emulation v2.0)</div>
       <div id="visit-memory-note"></div>
     </footer>
   </div>
+  <script src="js/arg_state.js"></script>
   <script src="js/anomaly.js"></script>
   <script src="js/bbs.js"></script>
 </body>

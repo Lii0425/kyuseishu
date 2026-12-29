@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ⅲ. 写真館 — www.救世主</title>
-  <meta name="description" content="1999年に撮影された過曝の空、電柱、無人教室、十字架、目、白い蝶の低解像度写真記録。">
+  <meta name="description" content="1999年に撮影された過曝の空、電柱、無人教室、屋上、廊下、放送室、保健室の低解像度写真記録。">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="gallery">
+<body data-page="gallery" data-root="">
   <div class="site-frame">
     <header class="site-header">
       <div class="site-header-row">
@@ -39,9 +39,9 @@
               </ul>
             </nav>
             <div class="nav-meta-box">
-              <div>保存形式：JPEG / GIF</div>
-              <div>解像度：低画質圧縮</div>
-              <div class="xsmall faint" style="margin-top: 6px;">画像をクリックすると原寸表示します。</div>
+              <div>保存形式：JPEG / PNG / GIF</div>
+              <div style="margin-top: 6px;"><a href="archive/exif_note.html">写真部・現像メモ →</a></div>
+              <div style="margin-top: 4px;"><a href="club/darkroom.html">画像成分分解室 →</a></div>
             </div>
           </td>
 
@@ -49,16 +49,16 @@
             <h2 class="page-title">Ⅲ. 写真館</h2>
 
             <p class="mincho small dim" style="margin-bottom: 16px;">
-              容量制限（2MB）のため、すべての画像を極端に圧縮しています。JPEGのブロックノイズは意図的なものではありません。
+              容量制限のため画像を圧縮しています。一部の原本ファイル（EXIF付JPEG・PNG）は <a href="club/darkroom.html">暗室分解ツール</a> で成分を確認できます。
             </p>
 
             <table class="gallery-table">
               <tbody>
                 <tr>
                   <td class="gallery-cell">
-                    <img src="img/sky.jpg" alt="過曝の空" data-full="img/sky.jpg" data-title="No.01 — 世界の終わりは晴天でした" data-note="1999/07/20 14:32 屋上にて。露出が壊れたのか、空そのものが白かったのか分からない。">
-                    <div class="gallery-caption" data-alt="No.01 — すべてが白く溶けた空">No.01 — 過曝の空</div>
-                    <div class="gallery-exif">1999.07.20 / QV-10A / 12KB</div>
+                    <img src="img/sky_exif.jpg" alt="過曝の空（EXIF原本）" data-full="img/sky_exif.jpg" data-title="No.01 — 世界の終わりは晴天でした" data-note="表記上は1999/07/20撮影。しかしカメラ原本（img/sky_exif.jpg）のEXIF撮影日時には別の記録が残っています。">
+                    <div class="gallery-caption" data-alt="No.01 — すべてが白く溶けた空">No.01 — 過曝の空（原本）</div>
+                    <div class="gallery-exif">EXIFあり / <a href="img/sky_exif.jpg" download>sky_exif.jpg</a></div>
                   </td>
                   <td class="gallery-cell">
                     <img src="img/poles.jpg" alt="電柱と送電線" data-full="img/poles.jpg" data-title="No.02 — 電柱と送電線" data-note="1999/07/18 16:40。空を格子状に切り分ける黒い線。60Hzの低い音が常に鳴っている。">
@@ -68,25 +68,49 @@
                 </tr>
                 <tr>
                   <td class="gallery-cell">
-                    <img src="img/classroom.jpg" alt="無人教室" data-full="img/classroom.jpg" data-title="No.03 — 無人教室（午後三時）" data-note="1999/07/14 15:08。誰もいないはずなのに、後ろから二番目の椅子だけ少し引かれていた。">
+                    <img src="img/classroom.jpg" data-img-v2="img/classroom_v2.jpg" data-full="img/classroom.jpg" data-full-v2="img/classroom_v2.jpg" alt="無人教室" data-title="No.03 — 無人教室（午後三時）" data-note="1999/07/14 15:08。誰もいないはずなのに、後ろから二番目の椅子だけ少し引かれていた。" data-note-v2="再観測異常：後ろから二番目の席に誰かの影が写り込んでいます。黒板の日付は「07/16」。">
                     <div class="gallery-caption" data-v2="No.03 — 無人教室（誰かが座っていた）">No.03 — 無人教室</div>
-                    <div class="gallery-exif">1999.07.14 / Film Scan / 11KB</div>
+                    <div class="gallery-exif">LSB原本: <a href="img/classroom_lsb.png" download>classroom_lsb.png</a></div>
                   </td>
                   <td class="gallery-cell">
-                    <img src="img/cross.jpg" alt="霧の中の十字架" data-full="img/cross.jpg" data-title="No.04 — 応答のない十字架" data-note="日付不明。神様、応答なし。霧の向こうに何もなかった。">
-                    <div class="gallery-caption" data-glitch>No.04 — 十字架</div>
+                    <img src="img/rooftop.jpg" data-img-v2="img/rooftop_v2.jpg" data-full="img/rooftop.jpg" data-full-v2="img/rooftop_v2.jpg" alt="蒼空学園・屋上フェンス" data-title="No.04 — 蒼空学園・屋上フェンス" data-note="1999/07/16 14:15。フェンスの向こうには白い空と送電線だけがある。" data-note-v2="再観測異常：フェンスの向こう側に誰かが立っています。赤成分分解原本は archive/rooftop.html に保管。">
+                    <div class="gallery-caption" data-v2="No.04 — 屋上（フェンスの向こう）">No.04 — 屋上フェンス</div>
+                    <div class="gallery-exif">赤成分原本: <a href="img/rooftop_ch.png" download>rooftop_ch.png</a></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="gallery-cell">
+                    <img src="img/corridor.jpg" data-img-v2="img/corridor_v2.jpg" data-full="img/corridor.jpg" data-full-v2="img/corridor_v2.jpg" alt="三階廊下" data-title="No.05 — 三階廊下（夕刻）" data-note="1999/07/16 16:50。廊下の突き当たりに立っていたのは、佐伯栞だったのか、それとも私だったのか。" data-note-v2="再観測異常：突き当たりの人影がこちらに近づいています。">
+                    <div class="gallery-caption" data-v2="No.05 — 三階廊下（近づいている）">No.05 — 三階廊下</div>
+                    <div class="gallery-exif">1999.07.16 / B&amp;W / 11KB</div>
+                  </td>
+                  <td class="gallery-cell">
+                    <img src="img/broadcast.jpg" alt="第三放送室" data-full="img/broadcast.jpg" data-title="No.06 — 第三放送室" data-note="1999/07/15。カセットデッキのカウンターは14:32で止まったまま。詳細：club/broadcast.html">
+                    <div class="gallery-caption">No.06 — 第三放送室</div>
+                    <div class="gallery-exif">1999.07.15 / <a href="club/broadcast.html">放送室記録へ</a></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="gallery-cell">
+                    <img src="img/infirmary.jpg" alt="保健室" data-full="img/infirmary.jpg" data-title="No.07 — 保健室（白石医師面談後）" data-note="1999/07/17。カーテンの向こうで誰かが薬を飲んでいた。詳細：clinic/infirmary.html">
+                    <div class="gallery-caption">No.07 — 保健室</div>
+                    <div class="gallery-exif">1999.07.17 / <a href="clinic/infirmary.html">保健室記録へ</a></div>
+                  </td>
+                  <td class="gallery-cell">
+                    <img src="img/cross.jpg" alt="霧の中の十字架" data-full="img/cross.jpg" data-title="No.08 — 応答のない十字架" data-note="日付不明。神様、応答なし。霧の向こうに何もなかった。">
+                    <div class="gallery-caption" data-glitch>No.08 — 十字架</div>
                     <div class="gallery-exif">1999.07.?? / B&amp;W / 11KB</div>
                   </td>
                 </tr>
                 <tr>
                   <td class="gallery-cell">
-                    <img src="img/eye_anim.gif" alt="視線・目" data-full="img/eye_anim.gif" data-title="No.05 — 観測者の目（GIF）" data-note="VHSテープの末尾に3秒だけ記録されていた映像から切り出したもの。瞳に窓が映っている。">
-                    <div class="gallery-caption" data-v2="No.05 — 目（あなたを見ている）">No.05 — 視線（目）</div>
-                    <div class="gallery-exif">VHS Capture / 256 Colors GIF</div>
+                    <img src="img/eye_anim.gif" alt="視線・目" data-full="img/eye_anim.gif" data-title="No.09 — 観測者の目（GIF）" data-note="VHSテープの末尾に3秒だけ記録されていた映像から切り出したもの。瞳に窓が映っている。">
+                    <div class="gallery-caption" data-v2="No.09 — 目（あなたを見ている）">No.09 — 視線（目）</div>
+                    <div class="gallery-exif">VHS Capture / GIF</div>
                   </td>
                   <td class="gallery-cell">
-                    <img src="img/butterfly_anim.gif" alt="白い蝶" data-full="img/butterfly_anim.gif" data-title="No.06 — 夜の白い蝶（GIF）" data-note="1999/07/19 23:15。暗いコンクリートの上で静止していた白い蝶。触れずにそのまま立ち去った。">
-                    <div class="gallery-caption">No.06 — 白い蝶</div>
+                    <img src="img/butterfly_anim.gif" alt="白い蝶" data-full="img/butterfly_anim.gif" data-title="No.10 — 夜の白い蝶（GIF）" data-note="1999/07/19 23:15。暗いコンクリートの上で静止していた白い蝶。触れずにそのまま立ち去った。">
+                    <div class="gallery-caption">No.10 — 白い蝶</div>
                     <div class="gallery-exif">1999.07.19 / Flash / GIF</div>
                   </td>
                 </tr>
@@ -95,7 +119,7 @@
 
             <div class="spacer-sm"></div>
             <p class="xsmall faint align-c">
-              No.07（破損ファイル：sky_0720_corrupt.jpg）は表示できません。
+              No.11（破損ファイル：sky_0720_corrupt.jpg）は表示できません。
               <a href="layer3.html" class="hidden-link">［強制読込］</a>
             </p>
           </td>
@@ -121,6 +145,7 @@
     </div>
   </div>
 
+  <script src="js/arg_state.js"></script>
   <script src="js/anomaly.js"></script>
   <script>
     (function () {
@@ -132,25 +157,28 @@
 
       document.querySelectorAll(".gallery-cell img").forEach(function (img) {
         img.addEventListener("click", function () {
+          var title = img.getAttribute("data-title") || img.alt;
           mImg.src = img.getAttribute("data-full") || img.src;
           mImg.alt = img.alt;
-          mTitle.textContent = img.getAttribute("data-title") || img.alt;
+          mTitle.textContent = title;
           mNote.textContent = img.getAttribute("data-note") || "";
           modal.classList.add("open");
+          if (window.KYUSEI) {
+            window.KYUSEI.recordPhotoStare(title);
+            // Foreshadowed horror event: inspecting the mutated corridor v2 photo triggers brief rupture once!
+            if (img.src.indexOf("corridor_v2.jpg") !== -1) {
+              setTimeout(function () {
+                window.KYUSEI.triggerRupture("corridor_stare", "1999/07/16 14:32 — 振り返らないでください。");
+              }, 900);
+            }
+          }
         });
       });
 
-      function closeModal() {
-        modal.classList.remove("open");
-      }
-
+      function closeModal() { modal.classList.remove("open"); }
       closeBtn.addEventListener("click", closeModal);
-      modal.addEventListener("click", function (e) {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeModal();
-      });
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
     })();
   </script>
 </body>

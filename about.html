@@ -7,7 +7,7 @@
   <meta name="description" content="管理人の自己紹介とプロフィール。実在性、疑問。肉体、仮所有。">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="about">
+<body data-page="about" data-root="">
   <div class="site-frame">
     <header class="site-header">
       <div class="site-header-row">
@@ -40,6 +40,7 @@
             </nav>
             <div class="nav-meta-box">
               <div><a href="index.html">← 入口（index）</a></div>
+              <div style="margin-top: 4px;"><a href="club/roster99.html" class="dim">部員名簿照合</a></div>
             </div>
           </td>
 
@@ -54,7 +55,11 @@
               <tbody>
                 <tr>
                   <th>ハンドルネーム</th>
-                  <td data-v2="救世主（あるいは、あなた）" data-alt="欠番（0720）">救世主（仮）</td>
+                  <td data-v2="救世主（あるいは、あなた）" data-alt="水無瀬 透（あるいは佐伯 栞）">救世主（仮）</td>
+                </tr>
+                <tr>
+                  <th>学籍番号</th>
+                  <td class="mono">99-0720 <span class="xsmall dim">（蒼空学園二年B組）</span></td>
                 </tr>
                 <tr>
                   <th>属性</th>
@@ -65,8 +70,12 @@
                   <td class="red-bright" data-glitch data-v2="疑問（あなたの画面の中でのみ成立）">疑問</td>
                 </tr>
                 <tr>
+                  <th>血液型 / 利き手</th>
+                  <td data-read-shift="AB型 / 左利き（……いや、左利きだったのは栞の方だ）">A型 / 右利き</td>
+                </tr>
+                <tr>
                   <th>肉体</th>
-                  <td data-alt="1999年7月20日に返却済み">仮所有（返却予定日：未定）</td>
+                  <td data-alt="1999年7月16日に屋上で返却済み">仮所有（<a href="clinic/contract.html" class="dim">仮所有契約書</a>参照）</td>
                 </tr>
                 <tr>
                   <th>精神</th>
@@ -77,16 +86,8 @@
                   <td>電柱の影、無人教室の後ろから二番目の席、屋上のフェンス際</td>
                 </tr>
                 <tr>
-                  <th>好きなもの</th>
-                  <td>夏の過曝された空、60Hzの変圧器音、古いブラウン管の匂い、白い蝶</td>
-                </tr>
-                <tr>
-                  <th>苦手なもの</th>
-                  <td>証明できない明日、鳴り止まないチャイム、正確な現在時刻</td>
-                </tr>
-                <tr>
-                  <th>使用機材</th>
-                  <td>Windows 98 / メモ帳 / Casio QV-10A / 56kモデム</td>
+                  <th>所有機材</th>
+                  <td>Windows 98 / メモ帳 / Casio QV-10A（写真部#04借用） / 56kモデム</td>
                 </tr>
               </tbody>
             </table>
@@ -100,6 +101,9 @@
               <p><span class="dim">Q17. 神様を信じますか？</span><br>
               <span class="indent-1" style="display:inline-block;" data-glitch>A. 何度か呼び出しましたが、応答なしでした。回線が混み合っているのかもしれません。</span></p>
 
+              <p><span class="dim">Q33. あなたの一番大切な友人は誰ですか？</span><br>
+              <span class="indent-1" style="display:inline-block;" data-alt="A. 佐伯栞。7月16日の午後、屋上で空を撮っていた。" data-read-shift="A. 最初から一人きりでした。（……嘘だ。名簿を見れば分かる）">A. 放送室でいつもテープを回していた人です。名前は昨日から思い出せなくなりました。</span></p>
+
               <p><span class="dim">Q42. 明日が来るのが怖いですか？</span><br>
               <span class="indent-1" style="display:inline-block;" data-repeat="明日も昨日と同じでした。">A. いいえ。明日も昨日と同じでした。</span></p>
 
@@ -108,7 +112,7 @@
 
               <p data-revisit-show="2" style="display: none;" class="red">
                 <span class="dim">Q100. もう一度ここを開いたあなたへ。</span><br>
-                <span class="indent-1" style="display:inline-block;">A. 私の代わりに、この場所を覚えていてください。</span>
+                <span class="indent-1" style="display:inline-block;">A. 私の代わりに、この場所を覚えていてください。保健室の白石先生の言うことは全部を信じないでください。</span>
               </p>
             </div>
 
@@ -133,6 +137,7 @@
       <div id="visit-memory-note"></div>
     </footer>
   </div>
+  <script src="js/arg_state.js"></script>
   <script src="js/anomaly.js"></script>
 </body>
 </html>

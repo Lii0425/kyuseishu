@@ -7,7 +7,7 @@
   <meta name="description" content="欠損した1999年7月16日の観測断片。">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="layer2">
+<body data-page="layer2" data-root="">
   <main class="splash-wrap" style="max-width: 640px;">
     <div class="xsmall mono red" style="margin-bottom: 28px;">
       LAYER 02 // CORRUPTED_RECORD_19990716.TXT // CHECKSUM ERROR
@@ -23,7 +23,7 @@
       <p class="dim small">撮影日時：1999/07/16 15:08 / 場所：三階・無人教室</p>
 
       <div style="margin: 18px 0;">
-        <img src="img/classroom.jpg" alt="無人教室" width="340" height="255" style="border: 1px solid var(--border); max-width: 100%; height: auto;">
+        <img src="img/classroom.jpg" data-img-v2="img/classroom_v2.jpg" alt="無人教室" width="340" height="255" style="border: 1px solid var(--border); max-width: 100%; height: auto;">
       </div>
 
       <p>
@@ -32,34 +32,39 @@
       <p class="indent-1" data-glitch>
         窓の外では電線が風もないのに揺れていた。誰かが遠くで「救世主」と呼んだ気がして振り返ったが、並んでいるのは空の机だけだった。
       </p>
-      <p class="indent-2 red" data-v2="あなたの後ろの席にも、誰もいませんか？">
+      <p class="indent-2 red" data-v2="あなたの後ろの席にも、誰もいませんか？" data-read-shift="いいえ、14時32分に屋上にいたのは私ではなく、佐伯栞だった。">
         もし世界が終わる日に雨が降っていたら、きっと泣いてしまったと思う。だから晴天でよかった。
       </p>
     </div>
 
-    <div class="spacer-md"></div>
+    <div class="spacer-sm"></div>
 
     <table class="retro-table">
       <tbody>
         <tr>
           <th>検出データ</th>
-          <td class="mono small">HOST: 127.0.0.1 / USER: OBSERVER / TIME: <span data-ghost-today="datetime"></span></td>
+          <td class="mono small">SESSION: <span data-session-tag>OBS----</span> / TIME: <span data-ghost-today="datetime"></span></td>
+        </tr>
+        <tr>
+          <th>原本照合</th>
+          <td><a href="archive/0716.html">1999年7月16日・欠損記録原本（archive/0716.html）</a></td>
         </tr>
         <tr>
           <th>次の階層</th>
-          <td>
-            <a href="layer3.html">LAYER 03 — 晴天の記憶（屋上）へ降りる</a>
-          </td>
+          <td><a href="layer3.html">LAYER 03 — 晴天の記憶（屋上）へ降りる</a></td>
         </tr>
         <tr>
           <th>帰還</th>
-          <td>
-            <a href="nowhere.html">LAYER 01へ戻る</a> ／ <a href="top.html">案内へ戻る</a>
-          </td>
+          <td><a href="nowhere.html">LAYER 01へ戻る</a> ／ <a href="top.html">案内へ戻る</a></td>
         </tr>
       </tbody>
     </table>
+
+    <footer class="site-footer">
+      <div>www.救世主 — LAYER 02</div>
+    </footer>
   </main>
+  <script src="js/arg_state.js"></script>
   <script src="js/anomaly.js"></script>
 </body>
 </html>

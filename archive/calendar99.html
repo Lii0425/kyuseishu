@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1999年7月観測暦 — www.救世主</title>
+  <meta name="description" content="1999年7月の観測カレンダーと日付矛盾照合フォーム。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="archive_calendar" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>archive / calendar99.html</h1>
+        <span class="xsmall pixel dim">1999年7月観測暦</span>
+      </div>
+      <p class="site-sub"><a href="index.html">← 旧保管庫へ戻る</a>　｜　<a href="../diary.html">観測記録へ</a></p>
+    </header>
+
+    <h2 class="page-title">1999年 7月（JULY 1999）</h2>
+
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th class="red">SUN</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td></td><td></td><td></td><td></td>
+          <td>1<br><span class="xsmall dim">60Hz録音</span></td>
+          <td>2</td><td>3</td>
+        </tr>
+        <tr>
+          <td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>12<br><span class="xsmall dim">アンテナ</span></td>
+          <td>13</td>
+          <td>14<br><span class="xsmall dim">無人教室</span></td>
+          <td>15<br><span class="xsmall dim">放送室</span></td>
+          <td class="cal-anomaly"><strong>16</strong><br><span class="xsmall">欠損/14:32</span></td>
+          <td>17<br><span class="xsmall dim">保健室</span></td>
+        </tr>
+        <tr>
+          <td>18<br><span class="xsmall dim">電柱撮影</span></td>
+          <td>19<br><span class="xsmall dim">白い蝶</span></td>
+          <td class="cal-anomaly"><strong>20</strong><br><span class="xsmall">表の終焉</span></td>
+          <td>21<br><span class="xsmall dim">SORA閉鎖</span></td>
+          <td>22<br><span class="xsmall dim">保護者通達</span></td>
+          <td>23</td><td>24</td>
+        </tr>
+        <tr>
+          <td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td>
+        </tr>
+        <tr>
+          <td class="cal-anomaly">32<br><span class="xsmall">終わらない</span></td>
+          <td class="cal-anomaly">33<br><span class="xsmall faint">NULL</span></td>
+          <td class="faint">34</td><td class="faint">35</td><td class="faint">36</td><td class="faint">37</td><td class="faint">38</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cgi-terminal">
+      <div class="applet-title">[P05] 欠損日時照合 — 佐伯栞のノート解錠</div>
+      <p class="small mincho">
+        表の日記は「0720」と主張しているが、EXIF原本・鍵台帳・欠損記録原本が一致して指し示す<strong>本当に空白が生じた月日4桁と時刻4桁</strong>を <code>MMDD-HHMM</code> 形式で入力せよ。
+      </p>
+      <form id="cal-form" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+        <input type="text" id="cal-input" class="bbs-input" style="max-width: 220px;" placeholder="例: 0720-1200" autocomplete="off">
+        <button type="submit" class="retro-btn">照合する</button>
+      </form>
+      <div id="cal-result" class="small" style="margin-top: 10px;"></div>
+    </div>
+
+    <footer class="site-footer">
+      <div>www.救世主 — archive/calendar99.html</div>
+    </footer>
+  </div>
+
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("cal-form");
+      var inp = document.getElementById("cal-input");
+      var res = document.getElementById("cal-result");
+      if (!form) return;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = (inp.value || "").trim().replace(/[^0-9-]/g, "");
+        if (v === "0716-1432" || v === "07161432") {
+          if (window.KYUSEI) window.KYUSEI.setFlag("shiori_memo_unlocked", true);
+          res.innerHTML =
+            '<span class="red-bright">照合一致（1999/07/16 14:32）。</span><br>' +
+            '→ <a href="shiori_memo.html">佐伯栞のノート原本（shiori_memo.html）を開く</a>';
+        } else {
+          res.innerHTML =
+            '<span class="dim">不一致。写真館No.01のEXIF撮影時刻、または archive/0716.html・rooftop.html を確認してください。</span>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

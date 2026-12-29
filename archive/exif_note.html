@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写真部・デジタル現像メモ — www.救世主</title>
+  <meta name="description" content="EXIF、RGBチャンネル分離、LSB画素隠蔽に関する写真部技術メモ。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="archive_exif_note" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>archive / exif_note.html</h1>
+        <span class="xsmall pixel dim">写真部・技術備忘録</span>
+      </div>
+      <p class="site-sub"><a href="index.html">← 旧保管庫へ戻る</a>　｜　<a href="../club/darkroom.html">画像成分分解室へ →</a></p>
+    </header>
+
+    <h2 class="page-title">Casio QV-10A および画像記録の隠し領域について</h2>
+
+    <p class="small dim">作成：佐伯 栞 / 水無瀬 透（1999年7月14日・電算室にて）</p>
+
+    <table class="retro-table">
+      <tbody>
+        <tr>
+          <th>1. EXIFヘッダ<br>(sky_exif.jpg)</th>
+          <td>
+            デジタルカメラで撮影したJPEGファイルの先頭（APP1領域）には、画面上に見えない撮影日時・撮影者・コメント文字列が書き込まれる。<br>
+            表の日付を誰かが書き換えても、EXIF原本のタイムスタンプは嘘をつかない。
+          </td>
+        </tr>
+        <tr>
+          <th>2. RGB色成分分離<br>(rooftop_ch.png)</th>
+          <td>
+            モノクロに見える画像でも、R（赤）・G（緑）・B（青）の3成分に分解し、<strong>赤成分だけ（またはR−Gの差分）</strong>を取り出すと、人間の目にはノイズに紛れて見えない文字が浮かび上がる。
+          </td>
+        </tr>
+        <tr>
+          <th>3. 画素LSBステガノグラフィ<br>(classroom_lsb.png)</th>
+          <td>
+            PNG画像の各画素の赤色成分（0〜255）の<strong>最下位1ビット（LSB）</strong>に文字列を8ビット単位で埋め込むと、見た目は一切変わらずに秘密の記録を隠せる。<br>
+            水無瀬君が「精神の永久保存に使える」と言って教室の写真に封印鍵を埋めた。
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="applet-box">
+      <div class="applet-title">解析用ツールへの接続</div>
+      <p class="small mincho" style="margin: 0; line-height: 1.9;">
+        手元に専用ソフトがない場合でも、電算部が作ったブラウザ用解析室でこれら3つのファイルを直接解析できる：<br>
+        → <a href="../club/darkroom.html"><strong>画像成分分解室（club/darkroom.html）を開く</strong></a><br>
+        抽出した鍵は <a href="../sys/console.html">観測照合端末（sys/console.html）</a> に入力して封印Aを解除せよ。
+      </p>
+    </div>
+
+    <footer class="site-footer">
+      <div>www.救世主 — archive/exif_note.html</div>
+    </footer>
+  </div>
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+</body>
+</html>

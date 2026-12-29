@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>auto_diary.cgi 実行履歴 — www.救世主</title>
+  <meta name="description" content="放棄されたサイトが自動で更新され続ける仕組みとOBSERVATION_LOOPログ。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="sys_cron" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>sys / cron_log.html</h1>
+        <span class="xsmall pixel dim">DAEMON LOG // PID 0720</span>
+      </div>
+      <p class="site-sub"><a href="index_of.html">← /sys/ 目録へ</a>　｜　<a href="observer.html">鏡像プロトコルへ →</a></p>
+    </header>
+
+    <h2 class="page-title">auto_diary.cgi — 観測ループ実行ログ</h2>
+
+    <pre class="applet-pre" id="cron-dump">
+[1999-07-20 14:32:00] INIT   : OBSERVATION_LOOP installed by Minase Tooru (UID 99-0720)
+[1999-07-20 14:32:01] NOTE   : "If no one remembers 1999/07/16, mirror the next visitor."
+[1999-07-20 14:32:05] STATUS : MANUAL_UPDATES = HALTED; AUTO_ECHO = ENABLED
+[2000-02-29 03:12:44] AUTH   : ADMIN_LOGIN (SHIORI99) -> ARCHIVED POST #06, #12
+[2001-07-20 14:32:00] CRON   : DRIFT_DATE -> 1999/07/32 (KEEP JULY OPEN)
+[2003-11-04 02:45:01] AUTH   : FINAL HUMAN ACCESS BY CREATOR -> LOCKED GATE
+------------------------------------------------------------------------
+[<span data-ghost-today="datetime">----/--/-- --:--</span>] ACTIVE : PID 0720 DETECTED OBSERVER [<span data-session-tag>OBS----</span>]
+[<span data-ghost-today="datetime">----/--/-- --:--</span>] MIRROR : REWRITING DIARY &amp; BBS TO REFLECT CURRENT OBSERVER
+[<span data-ghost-today="datetime">----/--/-- --:--</span>] NEXT   : HANDOFF TO sys/observer.html
+    </pre>
+
+    <div class="essay-block" style="margin-top: 18px;">
+      <p class="small dim">
+        これで「なぜ主人が消えたはずの1999年のサイトが、今も自動で日記を書き換え、あなたの行動を掲示板に映し出すのか」が技術的にも明らかになった。<br>
+        水無瀬透は去る直前、黒瀬先輩から教わった自動追記CGIを改造し、<strong>訪れた人間自身を「次の観測者（救世主属性の継承者）」として映し返す鏡像スクリプト</strong>を仕込んだのだ。
+      </p>
+    </div>
+
+    <p class="small">
+      → <a href="observer.html" class="red-bright">鏡像プロトコル（sys/observer.html）を開き、最後の矛盾監査へ進む</a>
+    </p>
+
+    <footer class="site-footer">
+      <div>www.救世主 — sys/cron_log.html</div>
+    </footer>
+  </div>
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+</body>
+</html>

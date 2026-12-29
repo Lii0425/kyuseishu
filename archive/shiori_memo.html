@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>佐伯栞のノート（残滓） — www.救世主</title>
+  <meta name="description" content="1999年7月16日14時28分、屋上で残された佐伯栞の青いノート。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="archive_shiori_memo" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>archive / shiori_memo.html</h1>
+        <span class="xsmall pixel red-bright">SHIORI NOTE // 1999-07-16</span>
+      </div>
+      <p class="site-sub"><a href="index.html">← 旧保管庫へ戻る</a>　｜　<a href="../sys/console.html">観測照合端末へ</a></p>
+    </header>
+
+    <h2 class="page-title">佐伯栞の青いノート（1999/07/16 14:28 屋上にて）</h2>
+
+    <div id="memo-lock" class="cgi-terminal">
+      <div class="applet-title">閲覧ロック中</div>
+      <p class="small mincho">
+        このノートを開くには、<a href="calendar99.html">1999年7月観測暦</a>で「本当に空白が生じた日時（<code>MMDD-HHMM</code>）」を照合するか、下に直接入力してください。
+      </p>
+      <form id="memo-unlock-form" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <input type="text" id="memo-key-input" class="bbs-input" style="max-width: 220px;" placeholder="MMDD-HHMM">
+        <button type="submit" class="retro-btn">解錠</button>
+      </form>
+      <div id="memo-err" class="small red" style="margin-top: 8px;"></div>
+    </div>
+
+    <div id="memo-content" style="display: none;">
+      <div class="essay-block">
+        <p>
+          水無瀬くんへ。もし私より先にこのノートを開いたなら、絶対に屋上のフェンスには近づかないで。
+        </p>
+        <p>
+          今日、放送室で60Hzの変圧器音と校内チャイムを重ねたとき、ほんの十秒だけ空の輪郭が消えたのを見たの。世界の終わりは雨でも夜でもなくて、目が眩むような晴天なんだって分かった。
+        </p>
+        <p>
+          写真部のカメラ（#04）に空を撮っておいたよ。あと、教室の写真の<strong>画素の最下位ビット（LSB）</strong>に、私たちが決めた合言葉を入れておいた。忘れないで。
+        </p>
+      </div>
+
+      <div class="applet-box">
+        <div class="applet-title">[P21] ノートの余白に書かれた詩（縦に読むと本当の返事になる）</div>
+        <div class="mincho" style="line-height: 2.2; padding-left: 14px; font-size: 14px;">
+          <div><strong>そ</strong> れでも明日は来ると言った</div>
+          <div><strong>ら</strong> じおのノイズが止むころに</div>
+          <div><strong>の</strong> こされた机の傷をなぞって</div>
+          <div><strong>む</strong> すうの昨日を数えても</div>
+          <div><strong>こ</strong> ころだけは保存できるなら</div>
+          <div><strong>う</strong> みのように白い空で待っている</div>
+        </div>
+        <div class="xsmall dim" style="margin-top: 8px;">
+          ※ 6文字の平仮名（ローマ字でも可）は観測照合端末で受理されます。
+        </div>
+      </div>
+
+      <p class="small dim">
+        次の一歩：<a href="../club/darkroom.html">画像成分分解室（club/darkroom.html）</a> で <code>classroom_lsb.png</code> から <strong>ルートA封印コード</strong> を抽出し、<a href="../sys/console.html">観測照合端末</a> に登録してください。
+      </p>
+    </div>
+
+    <footer class="site-footer">
+      <div>www.救世主 — archive/shiori_memo.html</div>
+    </footer>
+  </div>
+
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script>
+    (function () {
+      var lock = document.getElementById("memo-lock");
+      var content = document.getElementById("memo-content");
+      var form = document.getElementById("memo-unlock-form");
+      var inp = document.getElementById("memo-key-input");
+      var err = document.getElementById("memo-err");
+
+      function showMemo() {
+        lock.style.display = "none";
+        content.style.display = "block";
+      }
+
+      if (window.KYUSEI && (window.KYUSEI.hasFlag("shiori_memo_unlocked") || window.KYUSEI.getState().seals.A)) {
+        showMemo();
+      }
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var v = (inp.value || "").trim().toUpperCase();
+          if (v === "0716-1432" || v === "07161432" || v === "SOLAR" || v === "WHITE_SKY_1999") {
+            if (window.KYUSEI) window.KYUSEI.setFlag("shiori_memo_unlocked", true);
+            showMemo();
+          } else {
+            err.textContent = "照合失敗。archive/0716.html と sky_exif.jpg の撮影時刻を確認してください。";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

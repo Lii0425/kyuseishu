@@ -1,19 +1,23 @@
 /* ============================================================
-   www.救世主 — Anomaly & Worldview Engine (1999/07/20)
-   Subtle artistic anomalies only. Zero jump scares.
-   Features:
-   1. Mechanical visitor counter (with occasional glitch digits)
-   2. Per-page revisit text mutations (localStorage)
-   3. Late-night greeting (00:00–04:59, or ?hour=2)
-   4. Occasional Shift_JIS mojibake, impossible dates, repeated sentences
-   5. 5-click trigger into Alternate Worldview (晴天・過曝世界)
-   6. Self-updating abandoned-site ghost timestamps
+   www.救世主 — Anomaly, Horror & Worldview Engine (v2 ARG)
+   Preserves all v1 1999 anomalies + adds:
+   - Subdirectory root path support (data-root="../")
+   - Reading-dwell silent text mutations (data-read-shift)
+   - Revisit photo swaps (data-img-v2)
+   - Hidden JS variable puzzle P04 (_k99_archive)
+   - Safe-mode / Flash-off accessibility toggle in footer
    ============================================================ */
 
 (function () {
   "use strict";
 
   var STORAGE_PREFIX = "kyuseishu_99_";
+
+  // [P04] Residual memory fragment — XOR each integer with 3 to recover hidden path
+  window._k99_archive = [
+    110, 106, 113, 113, 108, 113, 44, 116, 102, 97, 113, 106, 109, 100,
+    45, 107, 119, 110, 111, 127, 84, 74, 81, 70, 71
+  ];
 
   function safeGet(key, fallback) {
     try {
@@ -27,9 +31,7 @@
   function safeSet(key, val) {
     try {
       localStorage.setItem(STORAGE_PREFIX + key, String(val));
-    } catch (e) {
-      // Ignore private browsing quota errors
-    }
+    } catch (e) {}
   }
 
   function getParam(name) {
@@ -44,6 +46,10 @@
     return n < 10 ? "0" + n : String(n);
   }
 
+  function isSafeMode() {
+    return window.KYUSEI ? window.KYUSEI.isSafeMode() : false;
+  }
+
   // ------------------------------------------------------------
   // 1. Page visit counter & subtle revisit mutations
   // ------------------------------------------------------------
@@ -53,6 +59,13 @@
 
   var totalVisits = parseInt(safeGet("total_visits", "0"), 10) + 1;
   safeSet("total_visits", totalVisits);
+
+  if (window.KYUSEI) {
+    window.KYUSEI.recordVisit(pageKey);
+    if (window.KYUSEI.isSafeMode()) {
+      document.body.classList.add("safe-mode");
+    }
+  }
 
   function applyRevisitMutations() {
     var nodes = document.querySelectorAll("[data-v2], [data-v3]");
@@ -73,6 +86,23 @@
       el.style.display = visits >= minV ? "" : "none";
     });
 
+    // Revisit photo anomaly swap (data-img-v2)
+    var has0716 = window.KYUSEI && window.KYUSEI.getState().visited["archive_0716"];
+    if (visits >= 2 || has0716) {
+      document.querySelectorAll("img[data-img-v2]").forEach(function (img) {
+        var v2 = img.getAttribute("data-img-v2");
+        if (v2) {
+          img.src = v2;
+          if (img.getAttribute("data-full-v2")) {
+            img.setAttribute("data-full", img.getAttribute("data-full-v2"));
+          }
+          if (img.getAttribute("data-note-v2")) {
+            img.setAttribute("data-note", img.getAttribute("data-note-v2"));
+          }
+        }
+      });
+    }
+
     var visitBadge = document.getElementById("visit-memory-note");
     if (visitBadge && visits >= 2) {
       visitBadge.textContent =
@@ -81,14 +111,38 @@
   }
 
   // ------------------------------------------------------------
-  // 2. Mechanical Counter (6 digits)
+  // 2. Quiet Reading-Dwell Mutation (changes while player reads)
+  // ------------------------------------------------------------
+  function initReadingShift() {
+    var shiftNodes = document.querySelectorAll("[data-read-shift]");
+    if (!shiftNodes.length) return;
+
+    shiftNodes.forEach(function (el, idx) {
+      var delay = 11000 + idx * 5500;
+      setTimeout(function () {
+        if (document.hidden) return;
+        var nextText = el.getAttribute("data-read-shift");
+        if (!nextText || el.dataset.shifted === "1") return;
+        el.dataset.shifted = "1";
+        el.textContent = nextText;
+        if (!isSafeMode()) {
+          el.classList.add("is-mutated");
+          setTimeout(function () {
+            el.classList.remove("is-mutated");
+          }, 1800);
+        }
+      }, delay);
+    });
+  }
+
+  // ------------------------------------------------------------
+  // 3. Mechanical Counter (6 digits)
   // ------------------------------------------------------------
   function initCounter() {
     var container = document.getElementById("retro-counter");
     if (!container) return;
 
     var base = parseInt(safeGet("hit_counter", "4198"), 10);
-    // Slightly eerie increment on some visits
     var step = visits % 5 === 0 ? 7 : 1;
     var current = base + step;
     safeSet("hit_counter", current);
@@ -106,9 +160,9 @@
     var formatted = String(current).padStart(6, "0").slice(-6);
     renderDigits(formatted, false);
 
-    // Subtle mechanical glitch occasionally
-    var glitchValues = ["999999", "000000", "199907", "072099", "------"];
+    var glitchValues = ["999999", "000000", "199907", "071699", "072099", "------"];
     setInterval(function () {
+      if (isSafeMode()) return;
       if (Math.random() < 0.22) {
         var fake = glitchValues[Math.floor(Math.random() * glitchValues.length)];
         renderDigits(fake, true);
@@ -120,7 +174,7 @@
   }
 
   // ------------------------------------------------------------
-  // 3. Late-Night Greeting (00:00 - 04:59, or ?hour=2)
+  // 4. Late-Night Greeting (00:00 - 04:59, or ?hour=2)
   // ------------------------------------------------------------
   function initLateNight() {
     var now = new Date();
@@ -151,23 +205,26 @@
       el.classList.add("active");
     });
 
-    // Self-updating abandoned-site ghost date (shows today's real date)
     var ghostDates = document.querySelectorAll("[data-ghost-today]");
     var todayStr =
       now.getFullYear() + "/" + pad2(now.getMonth() + 1) + "/" + pad2(now.getDate());
     var timeStr = pad2(now.getHours()) + ":" + min;
     ghostDates.forEach(function (el) {
       var mode = el.getAttribute("data-ghost-today");
-      if (mode === "datetime") {
-        el.textContent = todayStr + " " + timeStr;
-      } else {
-        el.textContent = todayStr;
-      }
+      el.textContent = mode === "datetime" ? todayStr + " " + timeStr : todayStr;
     });
+
+    // Inject local session tag where requested
+    if (window.KYUSEI) {
+      var tag = window.KYUSEI.getState().sessionTag;
+      document.querySelectorAll("[data-session-tag]").forEach(function (el) {
+        el.textContent = tag;
+      });
+    }
   }
 
   // ------------------------------------------------------------
-  // 4. Mojibake, Date Errors, and Repeated Sentences
+  // 5. Mojibake, Date Errors, and Repeated Sentences
   // ------------------------------------------------------------
   var MOJIBAKE_POOL = [
     "縺吶∋縺ｦ縺ｯ豁｣蟶ｸ縺ｧ縺吶€・",
@@ -175,27 +232,26 @@
     "繧ｭ繝･繧ｦ繧ｻ繧､繧ｷ繝･",
     "荳也阜縺ｮ邨ゅｏ繧翫・譎ｴ螟ｩ",
     "実在性、譁・ｭ怜喧縺・",
-    "1999/07/32 險倬鹸荳ｭ",
+    "1999/07/16 欠損領域",
     "騾∽ｿ｡蜈井ｸ肴・ // NULL"
   ];
 
   var CORRUPT_DATES = [
     "1999/07/20",
-    "1999/07/20",
+    "1999/07/16",
     "1999/07/32",
     "1999/07/20 (自動更新)",
     "1999/00/00",
-    "1999/07/20 25:61"
+    "1999/07/20 14:32"
   ];
 
   function initSubtleAnomalies() {
-    // Periodic quiet mojibake flicker
     var glitchTargets = Array.prototype.slice.call(
       document.querySelectorAll("[data-glitch]")
     );
     if (glitchTargets.length > 0) {
       setInterval(function () {
-        if (Math.random() > 0.42) return;
+        if (isSafeMode() || Math.random() > 0.40) return;
         var el = glitchTargets[Math.floor(Math.random() * glitchTargets.length)];
         if (el.dataset.busy === "1") return;
         var prev = el.textContent;
@@ -207,11 +263,10 @@
           el.textContent = prev;
           el.classList.remove("is-glitching");
           el.dataset.busy = "0";
-        }, 780);
-      }, 6500);
+        }, 760);
+      }, 6800);
     }
 
-    // Subtle date drift on Last Update / dated labels
     var dateNodes = Array.prototype.slice.call(
       document.querySelectorAll("[data-date-drift]")
     );
@@ -220,7 +275,7 @@
         dateNodes[0].textContent = "1999/07/32";
       }
       setInterval(function () {
-        if (Math.random() > 0.35) return;
+        if (isSafeMode() || Math.random() > 0.35) return;
         var el = dateNodes[Math.floor(Math.random() * dateNodes.length)];
         var orig = el.getAttribute("data-date-drift") || "1999/07/20";
         el.textContent =
@@ -228,10 +283,9 @@
         setTimeout(function () {
           el.textContent = orig;
         }, 2200);
-      }, 11000);
+      }, 11500);
     }
 
-    // Repeated sentence echo on revisit or quiet delay
     var repeatNodes = document.querySelectorAll("[data-repeat]");
     repeatNodes.forEach(function (el) {
       var phrase = el.getAttribute("data-repeat");
@@ -243,7 +297,7 @@
   }
 
   // ------------------------------------------------------------
-  // 5. Alternate Worldview (5-click trigger: 晴天・過曝世界)
+  // 6. Alternate Worldview (5-click trigger: 晴天・過曝世界)
   // ------------------------------------------------------------
   var clickCount = 0;
   var clickResetTimer = null;
@@ -263,7 +317,7 @@
   }
 
   function applyWorldview(isDay, animate) {
-    if (animate) {
+    if (animate && !isSafeMode()) {
       document.body.classList.add("world-shifting");
       setTimeout(function () {
         document.body.classList.remove("world-shifting");
@@ -276,20 +330,16 @@
       document.body.classList.remove("alt-world");
     }
 
-    // Swap alternate worldview text on any [data-alt] elements
     var altNodes = document.querySelectorAll("[data-alt]");
     altNodes.forEach(function (el) {
       if (!el.getAttribute("data-night-text")) {
         el.setAttribute("data-night-text", el.textContent);
       }
-      if (isDay) {
-        el.textContent = el.getAttribute("data-alt");
-      } else {
-        el.textContent = el.getAttribute("data-night-text");
-      }
+      el.textContent = isDay
+        ? el.getAttribute("data-alt")
+        : el.getAttribute("data-night-text");
     });
 
-    // Inject return bar at top of body when in alt-world
     var existingBar = document.getElementById("world-return-bar");
     if (!existingBar) {
       var bar = document.createElement("div");
@@ -340,11 +390,10 @@
           clickCount = 0;
           var nowDay = !document.body.classList.contains("alt-world");
           safeSet("world", nowDay ? "day" : "night");
+          if (window.KYUSEI) window.KYUSEI.recordWorldFlip();
           applyWorldview(nowDay, true);
           showWhisper(
-            nowDay
-              ? "世界の終わりは晴天でした。"
-              : "元の夜へ戻りました。",
+            nowDay ? "世界の終わりは晴天でした。" : "元の夜へ戻りました。",
             2800
           );
         }
@@ -353,13 +402,58 @@
   }
 
   // ------------------------------------------------------------
-  // Initialize on DOM ready
+  // 7. Accessibility Safe-Mode Toggle + Console Shortcut in Footer
   // ------------------------------------------------------------
+  function initSafeModeControl() {
+    if (!window.KYUSEI) return;
+    var footer = document.querySelector("footer") || document.body;
+    var wrap = document.createElement("div");
+    wrap.className = "safe-mode-bar";
+
+    var root = window.KYUSEI.getRoot();
+    var btn = document.createElement("a");
+    btn.href = "javascript:void(0)";
+    btn.id = "safe-mode-toggle";
+
+    function syncLabel() {
+      btn.textContent = window.KYUSEI.isSafeMode()
+        ? "[ 急変・点滅演出：OFF（軽減中） ]"
+        : "[ 急変・点滅演出：ON（軽減する） ]";
+    }
+
+    syncLabel();
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.KYUSEI.setSafeMode(!window.KYUSEI.isSafeMode());
+      syncLabel();
+      showWhisper(
+        window.KYUSEI.isSafeMode()
+          ? "点滅および急変演出を無効化しました。"
+          : "通常演出に戻しました。",
+        2200
+      );
+    });
+
+    wrap.appendChild(btn);
+
+    var sep = document.createTextNode("　｜　");
+    var consoleLink = document.createElement("a");
+    consoleLink.href = root + "sys/console.html";
+    consoleLink.textContent = "[ 観測照合端末 ]";
+    consoleLink.className = "dim";
+    wrap.appendChild(sep);
+    wrap.appendChild(consoleLink);
+
+    footer.appendChild(wrap);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     applyRevisitMutations();
+    initReadingShift();
     initCounter();
     initLateNight();
     initSubtleAnomalies();
     initWorldviewTriggers();
+    initSafeModeControl();
   });
 })();

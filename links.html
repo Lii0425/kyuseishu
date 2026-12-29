@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ⅶ. リンク集 — www.救世主</title>
-  <meta name="description" content="相互リンク集、88x31バナー、接続不能となった1999年の個人サイト群。">
+  <meta name="description" content="相互リンク集、88x31バナー、1999年当時のキャッシュミラーと接続不能リンク。">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="links">
+<body data-page="links" data-root="">
   <div class="site-frame">
     <header class="site-header">
       <div class="site-header-row">
@@ -40,7 +40,7 @@
             </nav>
             <div class="nav-meta-box">
               <div>リンクフリー</div>
-              <div class="xsmall dim">報告不要ですが、すでに届かないかもしれません。</div>
+              <div class="xsmall dim">閉鎖サイトの一部は自動キャッシュ（/mirror/）に残存しています。</div>
             </div>
           </td>
 
@@ -59,29 +59,45 @@
               </div>
             </div>
 
-            <h3 class="section-heading">相互リンク・お気に入り</h3>
+            <h3 class="section-heading">相互リンク・アーカイブキャッシュ</h3>
 
             <div class="banner-item">
               <img src="img/banner_1.gif" alt="空の観測所 バナー" width="88" height="31">
               <div>
-                <div><a href="404.html">空の観測所 (SORA_LOG)</a> <span class="xsmall red">[接続不能 / 404]</span></div>
-                <div class="small dim">毎朝の空の明るさだけを記録していたサイト。1999年7月21日に閉鎖されたらしい。</div>
+                <div><a href="mirror/sora_log.html">空の観測所 (SORA_LOG)</a> <span class="xsmall dim">[1999年7月キャッシュ残存]</span></div>
+                <div class="small dim">毎朝の空の明るさだけを記録していた友人（K.S）のサイト。原本は1999年7月21日に閉鎖。</div>
               </div>
             </div>
 
             <div class="banner-item">
               <img src="img/banner_2.gif" alt="DENPA//00 バナー" width="88" height="31">
               <div>
-                <div><a href="layer2.html">電波塔の下から (DENPA//00)</a> <span class="xsmall dim">[移転先不明]</span></div>
-                <div class="small dim" data-glitch>深夜ラジオの雑音と夢日記の保管庫。時折このサイトと文章が同期する。</div>
+                <div><a href="mirror/denpa00.html">電波塔の下から (DENPA//00)</a> <span class="xsmall dim">[キャッシュ残存]</span></div>
+                <div class="small dim" data-glitch>深夜ラジオの雑音と夢日記の保管庫。時折このサイトの白昼層と文章が同期する。</div>
               </div>
             </div>
 
             <div class="banner-item">
               <img src="img/banner_3.gif" alt="WIRED.JP バナー" width="88" height="31">
               <div>
-                <div><a href="404.html">境界線通信 (WIRED.JP)</a> <span class="xsmall red">[ドメイン失効]</span></div>
-                <div class="small dim">「肉体は不要である」と書かれた白い一枚ページ。現在は404を返します。</div>
+                <div><a href="mirror/wired_jp.html">境界線通信 (WIRED.JP)</a> <span class="xsmall red">[残骸のみ]</span></div>
+                <div class="small dim">「肉体は不要である」と書かれた一枚ページ。スクリプトの中に古い接続先が埋まっている。</div>
+              </div>
+            </div>
+
+            <div class="banner-item">
+              <img src="img/banner_club.gif" alt="蒼空学園第三放送室 バナー" width="88" height="31">
+              <div>
+                <div><a href="club/broadcast.html">蒼空学園・第三放送室 (BC_ROOM3)</a> <span class="xsmall dim">[校内ミラー]</span></div>
+                <div class="small dim">放送部と電算部の共同保管庫。カセット目録、部員名簿、波形解析室が残っている。</div>
+              </div>
+            </div>
+
+            <div class="banner-item">
+              <img src="img/banner_clinic.gif" alt="保健室面談メモ バナー" width="88" height="31">
+              <div>
+                <div><a href="clinic/infirmary.html">症例0720 保管ファイル (CASE0720)</a> <span class="xsmall red">[要照合]</span></div>
+                <div class="small dim">1999年7月17日以降に無断転載された保健室・白石医師の記録断片。</div>
               </div>
             </div>
 
@@ -95,7 +111,7 @@
 
             <div class="spacer-sm"></div>
             <p class="xsmall dim">
-              WebRing：［ <a href="404.html">← 前のサイト</a> ｜ 1999年電脳終末リング ｜ <a href="404.html">次のサイト →</a> ］
+              WebRing：［ <a href="404.html">← 前のサイト（404）</a> ｜ <a href="mirror/webring.html">1999年電脳終末リング一覧</a> ｜ <a href="404.html">次のサイト（404） →</a> ］
             </p>
           </td>
         </tr>
@@ -107,6 +123,7 @@
       <div id="visit-memory-note"></div>
     </footer>
   </div>
+  <script src="js/arg_state.js"></script>
   <script src="js/anomaly.js"></script>
 </body>
 </html>

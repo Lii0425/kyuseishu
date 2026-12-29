@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>画像成分分解室（暗室ツール） — 電算部</title>
+  <meta name="description" content="JPEG EXIFバイナリ解析、RGB色成分分離、画素LSBステガノグラフィ抽出ツール。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="club_darkroom" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>DARKROOM.CGI</h1>
+        <span class="xsmall pixel dim">写真部・電算部 // 画像成分分解室</span>
+      </div>
+      <p class="site-sub">
+        <a href="../gallery.html">← Ⅲ. 写真館へ</a>　｜　
+        <a href="../archive/exif_note.html">現像メモ</a>　｜　
+        <a href="../sys/console.html">観測照合端末 →</a>
+      </p>
+    </header>
+
+    <h2 class="page-title">画像成分分解室 (EXIF / RGB / LSB)</h2>
+
+    <p class="small dim">
+      ※ すべて実在する画像ファイル（JPEG/PNG）のバイナリおよび画素ビットを直接読み取ります。外部ツールで解析したい場合は各原本ファイルをダウンロードしてください。
+    </p>
+
+    <!-- P06: REAL JPEG EXIF -->
+    <section class="applet-box">
+      <div class="applet-title">[P06] EXIFヘッダ解析 — img/sky_exif.jpg</div>
+      <div class="btn-row">
+        <button type="button" id="btn-parse-exif" class="retro-btn">EXIFバイナリ読出</button>
+        <a href="../img/sky_exif.jpg" download class="retro-btn" style="text-decoration:none;">↓ sky_exif.jpg 保存</a>
+      </div>
+      <pre id="exif-output" class="applet-pre">待機中：ボタンを押すと img/sky_exif.jpg の APP1 Exif タグを直接解析します。</pre>
+    </section>
+
+    <!-- P07: REAL RGB CHANNEL SPLIT -->
+    <section class="applet-box">
+      <div class="applet-title">[P07] RGB色成分分離 — img/rooftop_ch.png</div>
+      <div class="btn-row">
+        <button type="button" class="retro-btn" data-rgb-mode="normal">通常表示 (RGB)</button>
+        <button type="button" class="retro-btn" data-rgb-mode="red">赤成分のみ (R)</button>
+        <button type="button" class="retro-btn" data-rgb-mode="green">緑成分のみ (G)</button>
+        <button type="button" class="retro-btn" data-rgb-mode="blue">青成分のみ (B)</button>
+        <button type="button" class="retro-btn" data-rgb-mode="diff">赤−緑 差分強調 (R−G)</button>
+        <a href="../img/rooftop_ch.png" download class="retro-btn" style="text-decoration:none;">↓ rooftop_ch.png 保存</a>
+      </div>
+      <canvas id="rgb-canvas" class="applet-canvas" width="384" height="288"></canvas>
+    </section>
+
+    <!-- P08: REAL LSB PIXEL STEGO -->
+    <section class="applet-box">
+      <div class="applet-title">[P08] 画素LSBステガノグラフィ抽出 — img/classroom_lsb.png</div>
+      <div class="btn-row">
+        <button type="button" id="btn-extract-lsb" class="retro-btn">赤チャンネル最下位ビット(LSB)走査</button>
+        <a href="../img/classroom_lsb.png" download class="retro-btn" style="text-decoration:none;">↓ classroom_lsb.png 保存</a>
+      </div>
+      <pre id="lsb-output" class="applet-pre">待機中：ボタンを押すと img/classroom_lsb.png の全画素赤成分LSBから埋め込み文字列を復元します。</pre>
+    </section>
+
+    <footer class="site-footer">
+      <div>蒼空学園 写真部・電算部 — club/darkroom.html</div>
+    </footer>
+  </div>
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+  <script src="../js/forensics.js"></script>
+</body>
+</html>

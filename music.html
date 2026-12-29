@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ⅴ. 音楽室 — www.救世主</title>
-  <meta name="description" content="深夜に聴く音楽、MIDI再生装置、影響を受けた音源リスト。">
+  <meta name="description" content="1999年制作のオリジナルピアノ・環境音楽、第三放送室カセット音源、影響を受けた記録。">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="music">
+<body data-page="music" data-root="">
   <div class="site-frame">
     <header class="site-header">
       <div class="site-header-row">
@@ -39,8 +39,9 @@
               </ul>
             </nav>
             <div class="nav-meta-box">
-              <div>音源：Web Audio MIDI再現</div>
-              <div class="xsmall dim">※ 自動再生はしません</div>
+              <div>音源：オリジナル作曲 5曲</div>
+              <div style="margin-top: 6px;"><a href="club/broadcast.html">第三放送室アーカイブ →</a></div>
+              <div style="margin-top: 4px;"><a href="club/spectrum.html">波形・スペクトル観測器 →</a></div>
             </div>
           </td>
 
@@ -48,20 +49,52 @@
             <h2 class="page-title">Ⅴ. 音楽室</h2>
 
             <p class="mincho small dim" style="margin-bottom: 18px;">
-              部屋を暗くして、ブラウン管の光だけで聴いていた音と記録。深夜0時〜4時に再生すると、わずかに回転速度（音程）が落ちます。
+              部屋を暗くして、ブラウン管の光だけで聴いていた音と記録。深夜0時〜4時に再生すると回転速度（音程）が落ち、時折テープの劣化による音の欠落が生じます。
             </p>
 
-            <div style="border: 1px solid var(--border); background-color: var(--bg-panel); padding: 12px; margin-bottom: 24px;">
-              <div class="pixel small dim" style="margin-bottom: 8px;">
-                簡易MIDI再生装置 (SOUND_99.MID) — 状態：<span id="midi-status" class="red-bright">停止中</span>
+            <div class="applet-box">
+              <div class="applet-title">
+                簡易音源再生機 (KYUSEI_BGM_99) — 状態：<span id="midi-status" class="red-bright">停止中</span>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                <button type="button" class="retro-btn" data-track="1">▶ 01. 屋上の送電線</button>
-                <button type="button" class="retro-btn" data-track="2">▶ 02. 無人教室の午後三時</button>
-                <button type="button" class="retro-btn" data-track="3">▶ 03. 1999年7月20日 晴天</button>
+              <div class="btn-row">
+                <button type="button" class="retro-btn" data-track="1">▶ 01. 過曝の晴天（Piano &amp; Pad）</button>
+                <button type="button" class="retro-btn" data-track="2">▶ 02. 無人教室の午後三時（Waltz）</button>
+                <button type="button" class="retro-btn" data-track="3">▶ 03. 電線と60Hzの夜（Ambient）</button>
+                <button type="button" class="retro-btn" data-track="4">▶ 04. 1999年7月16日・屋上</button>
+                <button type="button" class="retro-btn" data-track="5">▶ 05. 最初の昨日（未公開曲）</button>
                 <button type="button" class="retro-btn" id="midi-stop">■ 停止</button>
               </div>
+              <div class="xsmall dim" style="margin-top: 8px;">
+                ※ 02番の中盤で1音だけ欠けている箇所がありますが、録音時点からの欠損です。
+              </div>
             </div>
+
+            <h3 class="section-heading">第三放送室 収録カセット（解析用WAV原本）</h3>
+            <table class="retro-table">
+              <tbody>
+                <tr>
+                  <th>TAPE-A: signal_60hz.wav</th>
+                  <td>
+                    60Hz変圧器の唸りに混ざる高周波ノイズ。耳ではなく「周波数分布（スペクトル）」で見てください。<br>
+                    <a href="club/spectrum.html">[ 波形・スペクトル観測器で解析 ]</a>　｜　<a href="audio/signal_60hz.wav" download>[ WAVダウンロード ]</a>
+                  </td>
+                </tr>
+                <tr>
+                  <th>TAPE-B: tape_b_rev.wav</th>
+                  <td>
+                    栞が放送室に残したB面カセット。逆回転で収録されています。<br>
+                    <a href="club/tape_log.html">[ カセット目録・モールス表を見る ]</a>　｜　<a href="audio/tape_b_rev.wav" download>[ WAVダウンロード ]</a>
+                  </td>
+                </tr>
+                <tr>
+                  <th>TAPE-C: duet_stereo.wav</th>
+                  <td>
+                    左右のチャンネルに別々の信号が重なっています。ステレオ差信号（L−R）を取ると中央の伴奏が消えます。<br>
+                    <a href="club/60hz.html">[ 60Hz周波数記録へ ]</a>　｜　<a href="audio/duet_stereo.wav" download>[ WAVダウンロード ]</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
 
             <h3 class="section-heading">好きな音楽・影響を受けた記録</h3>
             <table class="retro-table">
@@ -94,13 +127,6 @@
                     <a href="https://en.wikipedia.org/wiki/Selected_Ambient_Works_Volume_II" target="_blank" rel="noopener noreferrer">[ 外部記録を参照 ]</a>
                   </td>
                 </tr>
-                <tr>
-                  <th>60Hz 変圧器環境音（自家録音）</th>
-                  <td>
-                    1999年7月18日、自宅前の電柱の下でカセットテープに録音。27分目に一度だけチャイムが入る。<br>
-                    <span class="red small" data-glitch>[ ファイル破損：hum_990718.wav は存在しません ]</span>
-                  </td>
-                </tr>
               </tbody>
             </table>
 
@@ -118,6 +144,7 @@
       <div id="visit-memory-note"></div>
     </footer>
   </div>
+  <script src="js/arg_state.js"></script>
   <script src="js/anomaly.js"></script>
   <script src="js/audio.js"></script>
 </body>

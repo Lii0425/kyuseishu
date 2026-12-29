@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カセット収録目録 &amp; モールス表 — 第三放送室</title>
+  <meta name="description" content="第三放送室カセットテープ目録とモールス符号表。">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="club_tape_log" data-root="../">
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="site-header-row">
+        <h1 class="site-brand" data-world-trigger>club / tape_log.html</h1>
+        <span class="xsmall pixel dim">カセット管理台帳</span>
+      </div>
+      <p class="site-sub"><a href="broadcast.html">← 第三放送室へ</a>　｜　<a href="spectrum.html">波形・スペクトル観測器 →</a></p>
+    </header>
+
+    <h2 class="page-title">第三放送室 カセット収録目録（1999年7月）</h2>
+
+    <table class="retro-table">
+      <thead>
+        <tr><th>管理番号</th><th>録音日</th><th>担当</th><th>内容メモ</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">TAPE-01</td>
+          <td class="mono">1999/07/01</td>
+          <td>水無瀬 透</td>
+          <td>校舎裏変圧器の60Hz環境音（<code>signal_60hz.wav</code>）。高周波帯に放送室チャンネル識別子を重畳。</td>
+        </tr>
+        <tr>
+          <td class="mono">TAPE-02B</td>
+          <td class="mono">1999/07/14</td>
+          <td>佐伯 栞</td>
+          <td>B面は<strong>逆回転で収録</strong>（<code>tape_b_rev.wav</code>）。逆再生すると784Hzのモールス符号4文字が鳴る。</td>
+        </tr>
+        <tr class="diary-auto">
+          <td class="mono red-bright">TAPE-0720</td>
+          <td class="mono red-bright">1999/07/16</td>
+          <td class="red-bright">水無瀬 / 佐伯</td>
+          <td>ステレオ録音（<code>duet_stereo.wav</code>）。Lに月、Rに日、さらに<strong>L−Rの差信号</strong>に屋上実験の基準周波数（3桁）を逆位相で隠した。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="section-heading">放送部備え付け モールス符号対照表（抜粋）</h3>
+    <table class="retro-table mono">
+      <tbody>
+        <tr>
+          <th>英字</th>
+          <td>A: <code>.-</code>　　O: <code>---</code>　　R: <code>.-.</code>　　S: <code>...</code>　　T: <code>-</code>　　H: <code>....</code>　　I: <code>..</code></td>
+        </tr>
+        <tr>
+          <th>数字 (0-4)</th>
+          <td>0: <code>-----</code>　　1: <code>.----</code>　　2: <code>..---</code>　　3: <code>...--</code>　　4: <code>....-</code></td>
+        </tr>
+        <tr>
+          <th>数字 (5-9)</th>
+          <td>5: <code>.....</code>　　6: <code>-....</code>　　7: <code>--...</code>　　8: <code>---..</code>　　9: <code>----.</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="small dim">
+      → 解析は <a href="spectrum.html">波形・スペクトル観測器（spectrum.html）</a> で実施し、結合コードは <a href="60hz.html">60Hz記録ページ</a> または <a href="../sys/console.html">観測照合端末</a> へ入力してください。
+    </p>
+
+    <footer class="site-footer">
+      <div>蒼空学園 第三放送室 — club/tape_log.html</div>
+    </footer>
+  </div>
+  <script src="../js/arg_state.js"></script>
+  <script src="../js/anomaly.js"></script>
+</body>
+</html>
